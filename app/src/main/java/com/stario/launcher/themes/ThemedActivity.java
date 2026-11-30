@@ -17,8 +17,8 @@
 
 package com.stario.launcher.themes;
 
-import static com.stario.launcher.themes.Theme.THEME_BLUE;
 import static com.stario.launcher.themes.Theme.THEME_DYNAMIC;
+import static com.stario.launcher.themes.Theme.THEME_TURQUOISE;
 
 import android.animation.ValueAnimator;
 import android.content.Intent;
@@ -96,10 +96,10 @@ abstract public class ThemedActivity extends AppCompatActivity {
 
         //default theme if it doesn't exist
         if (!themePreferences.contains(THEME)) {
-            if (Utils.isMinimumSDK(Build.VERSION_CODES.R)) {
+            if (Utils.isMinimumSDK(Build.VERSION_CODES.S)) {
                 themePreferences.edit().putString(THEME, THEME_DYNAMIC.toString()).apply();
             } else {
-                themePreferences.edit().putString(THEME, THEME_BLUE.toString()).apply();
+                themePreferences.edit().putString(THEME, THEME_TURQUOISE.toString()).apply();
             }
         }
 
@@ -108,8 +108,11 @@ abstract public class ThemedActivity extends AppCompatActivity {
         boolean isDarkModeOn = nightModeFlags == Configuration.UI_MODE_NIGHT_YES ||
                 themePreferences.getBoolean(FORCE_DARK, false);
 
-        theme = Theme.from(themePreferences.getString(THEME, THEME_BLUE.toString()));
+        theme = Theme.from(themePreferences.getString(THEME, THEME_TURQUOISE.toString()));
         setTheme(isDarkModeOn ? theme.getDarkResourceID() : theme.getLightResourceID());
+        if (theme == THEME_DYNAMIC) {
+            com.google.android.material.color.DynamicColors.applyToActivityIfAvailable(this);
+        }
 
         backgroundColor = getAttributeData(com.google.android.material.R.attr.colorSurface);
 

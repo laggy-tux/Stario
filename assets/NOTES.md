@@ -21,3 +21,10 @@
 - Added `HomeWidgetHost` to place the three placeholder renderers in the launcher's existing `DynamicGridLayout`. The existing `GridTemplateManager` remains the source of persisted, user-adjusted grid placement; list membership/defaults are held by `HomeWidgetStore`.
 - **Verification:** `:app:assembleDebug` succeeded. Deployed and relaunched on the Pixel 7 emulator; screenshot showed Time and Battery placeholders on one row and Music below. Re-deployment/relaunch retained the three cards.
 - **Unresolved for later phases:** The old stylized clock and Glance pill remain alongside the new placeholders. The cards are deliberately placeholders; real time/battery renderers and moving the media preview out of Glance are subsequent phases. The brief's description of music being nested in the Weather implementation is more specifically a shared Glance preview container, as noted above.
+
+### Phase 2: Material You theming
+
+- `ThemedActivity` now defaults to the dynamic theme on Android 12+ and the turquoise static palette below Android 12. The base `Theme.Light.Dynamic` / `Theme.Dark.Dynamic` aliases inherit the corresponding turquoise themes; Material `DynamicColors` application is conditional on the selected dynamic theme.
+- The shared widget card uses `colorSurfaceContainer`, and placeholder text uses `colorOnSurfaceVariant`. A search of launcher widget source found no raw hex colors.
+- **Verification:** the debug build succeeded. Changing the emulator wallpaper from the prior blue/lavender look to teal visibly recolored the widget surfaces and Glance date accent. Light and dark screenshots both showed legible card text and theme-appropriate surfaces.
+- The pre-Android-12 static fallback is configured but was not visually tested on a pre-31 device.
