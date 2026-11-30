@@ -25,10 +25,9 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.format.DateFormat;
-import android.text.style.AbsoluteSizeSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.LinearLayout;
@@ -45,8 +44,21 @@ import java.util.Locale;
 
 public final class TimeWidgetView extends LinearLayout {
     private final TextView timeText;
-    private final TextView dayChip;
+    private final TextView timeChip;
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean receiverRegistered;
+
+    private final Runnable ticker = new Runnable() {
+        @Override
+        public void run() {
+            if (!receiverRegistered) {
+                return;
+            }
+            updateTime();
+            long delayToNextSecond = 1000 - System.currentTimeMillis() % 1000;
+            handler.postDelayed(this, delayToNextSecond);
+        }
+    };
 
     private final BroadcastReceiver timeChangeReceiver = new BroadcastReceiver() {
         @Override
@@ -76,21 +88,21 @@ public final class TimeWidgetView extends LinearLayout {
         addView(timeText, new LayoutParams(
                 LayoutParams.MATCH_PARENT, 0, 1f));
 
-        dayChip = new TextView(context);
-        dayChip.setGravity(Gravity.CENTER);
-        dayChip.setSingleLine(true);
-        dayChip.setIncludeFontPadding(false);
-        dayChip.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+        timeChip = new TextView(context);
+        timeChip.setGravity(Gravity.CENTER);
+        timeChip.setSingleLine(true);
+        timeChip.setIncludeFontPadding(false);
+        timeChip.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.home_widget_time_chip_text_size));
-        dayChip.setTextColor(MaterialColors.getColor(
-                dayChip, com.google.android.material.R.attr.colorOnSurface));
-        dayChip.setMinHeight(getResources().getDimensionPixelSize(
+        timeChip.setTextColor(MaterialColors.getColor(
+                timeChip, com.google.android.material.R.attr.colorOnSurface));
+        timeChip.setMinHeight(getResources().getDimensionPixelSize(
                 R.dimen.home_widget_time_chip_min_height));
         int horizontalPadding = getResources().getDimensionPixelSize(
                 R.dimen.home_widget_time_chip_horizontal_padding);
         int verticalPadding = getResources().getDimensionPixelSize(
                 R.dimen.home_widget_time_chip_vertical_padding);
-        dayChip.setPadding(horizontalPadding, verticalPadding,
+        timeChip.setPadding(horizontalPadding, verticalPadding,
                 horizontalPadding, verticalPadding);
 
         GradientDrawable chipBackground = new GradientDrawable();
@@ -99,15 +111,15 @@ public final class TimeWidgetView extends LinearLayout {
                 R.dimen.home_widget_time_chip_corner_radius));
         chipBackground.setStroke(getResources().getDimensionPixelSize(
                         R.dimen.home_widget_time_chip_stroke_width),
-                MaterialColors.getColor(dayChip, androidx.appcompat.R.attr.colorPrimary));
-        dayChip.setBackground(chipBackground);
+                MaterialColors.getColor(timeChip, androidx.appcompat.R.attr.colorPrimary));
+        timeChip.setBackground(chipBackground);
 
         LayoutParams chipLayout = new LayoutParams(
                 LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         chipLayout.gravity = Gravity.CENTER_HORIZONTAL;
         chipLayout.topMargin = getResources().getDimensionPixelSize(
                 R.dimen.home_widget_time_chip_top_margin);
-        addView(dayChip, chipLayout);
+        addView(timeChip, chipLayout);
 
         updateTime();
     }
@@ -130,9 +142,12 @@ public final class TimeWidgetView extends LinearLayout {
         }
         receiverRegistered = true;
         updateTime();
+        handler.removeCallbacks(ticker);
+        handler.post(ticker);
     }
 
     public void stop() {
+        handler.removeCallbacks(ticker);
         if (!receiverRegistered) {
             return;
         }
@@ -148,39 +163,23 @@ public final class TimeWidgetView extends LinearLayout {
         String timePattern = DateFormat.getBestDateTimePattern(locale, skeleton);
         Date now = new Date();
         String formattedTime = new SimpleDateFormat(timePattern, locale).format(now);
-        String displayTime;
-        String period = null;
+        String chipText;
+        String displayTime = formattedTime;
 
         if (is24Hour) {
-            displayTime = formattedTime;
+            chipText = new SimpleDateFormat("ss", locale).format(now);
         } else {
-            String periodText = new SimpleDateFormat("a", locale).format(now);
-            int periodIndex = formattedTime.indexOf(periodText);
+            chipText = new SimpleDateFormat("a", locale).format(now);
+            int periodIndex = formattedTime.indexOf(chipText);
             if (periodIndex >= 0) {
-                StringBuilder timeWithoutPeriod = new StringBuilder(formattedTime);
-                timeWithoutPeriod.delete(periodIndex, periodIndex + periodText.length());
-                displayTime = timeWithoutPeriod.toString().trim();
-                period = periodText;
-            } else {
-                displayTime = formattedTime;
+                displayTime = (formattedTime.substring(0, periodIndex) +
+                        formattedTime.substring(periodIndex + chipText.length())).trim();
             }
         }
 
         timeText.setText(displayTime);
         timeText.setContentDescription(formattedTime);
-
-        String dayOfMonth = new SimpleDateFormat("d", locale).format(now);
-        SpannableStringBuilder chipText = new SpannableStringBuilder(dayOfMonth);
-        if (period != null) {
-            chipText.append(' ');
-            int periodStart = chipText.length();
-            chipText.append(period);
-            int periodSize = getResources().getDimensionPixelSize(
-                    R.dimen.home_widget_time_ampm_text_size);
-            chipText.setSpan(new AbsoluteSizeSpan(periodSize), periodStart,
-                    chipText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        dayChip.setText(chipText);
-        dayChip.setContentDescription(dayOfMonth);
+        timeChip.setText(chipText);
+        timeChip.setContentDescription(chipText);
     }
 }
