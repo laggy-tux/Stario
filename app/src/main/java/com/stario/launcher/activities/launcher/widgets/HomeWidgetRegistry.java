@@ -37,8 +37,7 @@ public class HomeWidgetRegistry {
 
     public HomeWidgetRegistry() {
         register(HomeWidget.Type.TIME, (context, widget) -> new TimeWidgetView(context));
-        register(HomeWidget.Type.BATTERY, (context, widget) ->
-                createPlaceholder(context, "BAT", "Battery widget"));
+        register(HomeWidget.Type.BATTERY, (context, widget) -> new BatteryWidgetView(context));
         register(HomeWidget.Type.MUSIC, (context, widget) ->
                 createPlaceholder(context, "MUSIC", "Music widget"));
     }

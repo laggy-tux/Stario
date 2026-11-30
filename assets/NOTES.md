@@ -31,9 +31,13 @@
 
 ### Phase 3: Time widget
 
-- `HomeWidgetRegistry` now renders a live `TimeWidgetView` for `TIME`: centered bold tabular digits, a locale-formatted 12/24-hour time, and a primary-outlined day-of-month chip. The compact 12-hour presentation includes a small AM/PM marker in the chip; the clock text has the complete time as its accessibility description.
-- Time dimensions are resource-backed and the clock text autosizes. The time card uses narrower horizontal padding than other cards so the small one-cell width can accommodate the 12-hour display.
-- `Launcher.onStart()` starts the host's time views; `Launcher.onStop()` stops them. Each view idempotently registers `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, `ACTION_TIMEZONE_CHANGED`, and `ACTION_LOCALE_CHANGED`, then unregisters on stop and host detach.
-- **Verification:** the debug build and Pixel 7 deployment succeeded. The time card displayed in both 12- and 24-hour modes, remained unclipped at the largest system font size, and advanced from 10:29 to 10:30 at the minute boundary while foregrounded. The system was returned to its original light theme, 12-hour format, and font size after testing.
-- **Persisted-layout caveat:** the existing stylized `ClockWidget` occupies grid coordinates `(0, 0)` with a 2x2 span. The new Time card is added to the seeded layout; the old clock remains because removing it without a layout migration could leave a gap or disturb user placements.
-- Battery and Music are still placeholders for Phases 4 and 5.
+- Corrected `TimeWidgetView` to show the current locale-formatted time and a primary-outlined seconds chip in 24-hour mode or AM/PM chip in 12-hour mode; it no longer displays the day of month. The clock digits remain bold, tabular, centered, and autosized.
+- The view updates on `ACTION_TIME_TICK`, time/timezone/locale changes, and a lifecycle-bound second ticker so the seconds remain live. `HomeWidgetHost` starts and stops it with the launcher lifecycle.
+- **Verification:** `:app:assembleDebug` succeeded and the Pixel 7 screenshot showed the 12-hour AM/PM chip. Temporarily switching to 24-hour mode displayed a changing seconds value in the chip; the emulator was returned to 12-hour mode. The helper for reading the UI hierarchy failed, so validation used screenshots.
+- **Persisted-layout caveat:** the legacy stylized `ClockWidget` is still present alongside this widget. It was not removed because doing so without a layout migration could disturb user placements. Large-font-scale behavior was not retested in this rerun.
+
+### Phase 4: Battery widget
+
+- Replaced the Battery placeholder with `BatteryWidgetView`: a theme-colored circular progress ring, centered phone outline, localized bold percentage, and an overlaid bolt while charging or full. The ring track uses the accent role at low alpha; all geometry is dimension-resource-backed.
+- The host registers for sticky `ACTION_BATTERY_CHANGED` while the launcher is started and unregisters on stop/detach. Initial battery state draws without animation; subsequent level changes animate over 250 ms.
+- **Verification:** `:app:assembleDebug` succeeded and the Pixel 7 showed the sticky 100% reading. Simulated discharge updated the display and ring to 57%; simulated charging showed the bolt without changing layout size. Battery simulation was reset afterward. The UI hierarchy helper failed, so validation used screenshots.

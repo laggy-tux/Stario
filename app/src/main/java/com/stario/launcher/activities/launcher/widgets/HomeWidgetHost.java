@@ -36,6 +36,7 @@ public class HomeWidgetHost {
     private final HomeWidgetRegistry registry;
     private final List<DraggableGridItem> gridItems = new ArrayList<>();
     private final List<TimeWidgetView> timeWidgets = new ArrayList<>();
+    private final List<BatteryWidgetView> batteryWidgets = new ArrayList<>();
 
     public HomeWidgetHost(@NonNull ThemedActivity activity) {
         this.activity = activity;
@@ -54,6 +55,8 @@ public class HomeWidgetHost {
             WidgetCard card = registry.render(activity, widget);
             if (card.getChildAt(0) instanceof TimeWidgetView) {
                 timeWidgets.add((TimeWidgetView) card.getChildAt(0));
+            } else if (card.getChildAt(0) instanceof BatteryWidgetView) {
+                batteryWidgets.add((BatteryWidgetView) card.getChildAt(0));
             }
             item.addView(card, new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -78,11 +81,17 @@ public class HomeWidgetHost {
         for (TimeWidgetView timeWidget : timeWidgets) {
             timeWidget.start();
         }
+        for (BatteryWidgetView batteryWidget : batteryWidgets) {
+            batteryWidget.start();
+        }
     }
 
     public void onStop() {
         for (TimeWidgetView timeWidget : timeWidgets) {
             timeWidget.stop();
+        }
+        for (BatteryWidgetView batteryWidget : batteryWidgets) {
+            batteryWidget.stop();
         }
     }
 
@@ -95,5 +104,6 @@ public class HomeWidgetHost {
         }
         gridItems.clear();
         timeWidgets.clear();
+        batteryWidgets.clear();
     }
 }
