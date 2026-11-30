@@ -1,0 +1,67 @@
+    <style name="Theme.Dark.Dynamic" parent="@style/Theme.Material3.DynamicColors.DayNight">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:textColorHint">@color/material_dynamic_neutral90</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:editTextColor">@color/material_dynamic_neutral90</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">#03838383</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:navigationBarDividerColor">#03838383</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme.Dark.Dynamic</item>
+        <item name="colorAccent">@color/material_dynamic_primary50</item>
+        <item name="colorOnPrimary">@color/material_dynamic_neutral99</item>
+        <item name="colorPrimary">@color/material_dynamic_neutral20</item>
+        <item name="colorPrimaryContainer">@color/material_dynamic_primary40</item>
+        <item name="colorPrimaryVariant">@color/material_dynamic_neutral10</item>
+        <item name="colorSecondary">@color/material_dynamic_primary90</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Dark.Dynamic</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.Dark.Dynamic.Opaque" parent="@style/Theme.Dark.Dynamic">
+        <item name="android:windowBackground">@drawable/background_window</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+    <style name="Theme.Light.Dynamic" parent="@style/Theme.Material3.DynamicColors.DayNight">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:textColorHint">@color/material_dynamic_neutral10</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:editTextColor">@color/material_dynamic_neutral10</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">#03838383</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarDividerColor">#03838383</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme.Light.Dynamic</item>
+        <item name="colorAccent">@color/material_dynamic_primary50</item>
+        <item name="colorOnPrimary">@color/material_dynamic_neutral10</item>
+        <item name="colorPrimary">@color/material_dynamic_neutral95</item>
+        <item name="colorPrimaryContainer">@color/material_dynamic_primary70</item>
+        <item name="colorPrimaryVariant">@color/material_dynamic_neutral90</item>
+        <item name="colorSecondary">@color/material_dynamic_primary20</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Light.Dynamic</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+    <style name="Theme.Light.Dynamic.Opaque" parent="@style/Theme.Light.Dynamic">
+        <item name="android:windowBackground">@drawable/background_window</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+    <style name="ThemeOverlay.App.MaterialAlertDialog.Dark.Dynamic" parent="@style/ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:backgroundDimAmount">0.7</item>
+        <item name="android:fontFamily">@font/dm_sans_regular</item>

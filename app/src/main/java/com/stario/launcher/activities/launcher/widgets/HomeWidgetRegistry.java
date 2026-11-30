@@ -18,14 +18,9 @@
 package com.stario.launcher.activities.launcher.widgets;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-
-import com.google.android.material.color.MaterialColors;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -36,10 +31,10 @@ public class HomeWidgetRegistry {
             new EnumMap<>(HomeWidget.Type.class);
 
     public HomeWidgetRegistry() {
+        register(HomeWidget.Type.GREETING, (context, widget) -> new GreetingWidgetView(context));
         register(HomeWidget.Type.TIME, (context, widget) -> new TimeWidgetView(context));
         register(HomeWidget.Type.BATTERY, (context, widget) -> new BatteryWidgetView(context));
-        register(HomeWidget.Type.MUSIC, (context, widget) ->
-                createPlaceholder(context, "MUSIC", "Music widget"));
+        register(HomeWidget.Type.MUSIC, (context, widget) -> new MusicWidgetView(context));
     }
 
     public void register(@NonNull HomeWidget.Type type, @NonNull Renderer renderer) {
@@ -47,7 +42,7 @@ public class HomeWidgetRegistry {
     }
 
     @NonNull
-    public WidgetCard render(@NonNull Context context, @NonNull HomeWidget widget) {
+    public View render(@NonNull Context context, @NonNull HomeWidget widget) {
         Renderer renderer = renderers.get(widget.type);
         if (renderer == null) {
             throw new IllegalArgumentException("No renderer registered for " + widget.type);
@@ -56,6 +51,10 @@ public class HomeWidgetRegistry {
         View content = renderer.render(context, widget);
         if (content == null) {
             throw new IllegalStateException("Renderer returned no content for " + widget.type);
+        }
+
+        if (widget.type == HomeWidget.Type.GREETING) {
+            return content;
         }
 
         WidgetCard card = new WidgetCard(context);
@@ -67,23 +66,13 @@ public class HomeWidgetRegistry {
             card.setContentPadding(horizontalPadding, verticalPadding,
                     horizontalPadding, verticalPadding);
         }
+        if (widget.type == HomeWidget.Type.MUSIC) {
+            card.setContentPadding(0, 0, 0, 0);
+        }
         card.setContent(content);
         return card;
     }
 
-    private static View createPlaceholder(Context context, String label, String description) {
-        TextView placeholder = new TextView(context);
-        placeholder.setText(label);
-        placeholder.setContentDescription(description);
-        placeholder.setGravity(Gravity.CENTER);
-        placeholder.setSingleLine(true);
-        placeholder.setTextSize(16);
-        placeholder.setAutoSizeTextTypeUniformWithConfiguration(
-                8, 16, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-        placeholder.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        placeholder.setTextColor(MaterialColors.getColor(placeholder, com.google.android.material.R.attr.colorOnSurfaceVariant));
-        return placeholder;
-    }
 
     public interface Renderer {
         View render(Context context, HomeWidget widget);

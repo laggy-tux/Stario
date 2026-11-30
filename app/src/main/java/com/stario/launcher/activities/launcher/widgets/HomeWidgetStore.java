@@ -25,7 +25,6 @@ import androidx.annotation.NonNull;
 import com.google.gson.reflect.TypeToken;
 import com.stario.launcher.Stario;
 import com.stario.launcher.preferences.Entry;
-import com.stario.launcher.sheet.widgets.WidgetSize;
 import com.stario.launcher.utils.Utils;
 
 import java.lang.reflect.Type;
@@ -58,7 +57,42 @@ public class HomeWidgetStore {
         try {
             List<HomeWidget> widgets = Utils.getGsonInstance().fromJson(serialized, WIDGET_LIST_TYPE);
             validate(widgets);
-            return new ArrayList<>(widgets);
+            List<HomeWidget> result = new ArrayList<>(widgets);
+            boolean hasGreeting = result.stream()
+                    .anyMatch(widget -> widget.type == HomeWidget.Type.GREETING);
+            boolean needsLayoutMigration = !hasGreeting || result.stream().anyMatch(widget ->
+                    widget.type == HomeWidget.Type.TIME && widget.size != HomeWidget.Size.SQUARE ||
+                            widget.type == HomeWidget.Type.BATTERY && widget.size != HomeWidget.Size.SQUARE ||
+                            widget.type == HomeWidget.Type.MUSIC && widget.size != HomeWidget.Size.WIDE ||
+                            widget.type == HomeWidget.Type.GREETING && widget.size != HomeWidget.Size.HEADER);
+            if (needsLayoutMigration) {
+                for (HomeWidget widget : result) {
+                    switch (widget.type) {
+                        case TIME:
+                            widget.size = HomeWidget.Size.SQUARE;
+                            widget.position = new HomeWidget.Position(0, 1);
+                            break;
+                        case BATTERY:
+                            widget.size = HomeWidget.Size.SQUARE;
+                            widget.position = new HomeWidget.Position(2, 1);
+                            break;
+                        case MUSIC:
+                            widget.size = HomeWidget.Size.WIDE;
+                            widget.position = new HomeWidget.Position(0, 3);
+                            break;
+                        case GREETING:
+                            widget.size = HomeWidget.Size.HEADER;
+                            widget.position = new HomeWidget.Position(0, 0);
+                            break;
+                    }
+                }
+                if (!hasGreeting) {
+                    result.add(0, new HomeWidget("home.greeting", HomeWidget.Type.GREETING,
+                            HomeWidget.Size.HEADER, new HomeWidget.Position(0, 0)));
+                }
+                save(result);
+            }
+            return result;
         } catch (RuntimeException exception) {
             Log.e(TAG, "Could not read the home widget layout; restoring the default layout.", exception);
             List<HomeWidget> defaults = createDefaultLayout();
@@ -88,12 +122,14 @@ public class HomeWidgetStore {
     @NonNull
     private static List<HomeWidget> createDefaultLayout() {
         List<HomeWidget> widgets = new ArrayList<>();
-        widgets.add(new HomeWidget("home.time", HomeWidget.Type.TIME, WidgetSize.SMALL,
+        widgets.add(new HomeWidget("home.greeting", HomeWidget.Type.GREETING, HomeWidget.Size.HEADER,
+                new HomeWidget.Position(0, 0)));
+        widgets.add(new HomeWidget("home.time", HomeWidget.Type.TIME, HomeWidget.Size.SQUARE,
                 new HomeWidget.Position(0, 1)));
-        widgets.add(new HomeWidget("home.battery", HomeWidget.Type.BATTERY, WidgetSize.SMALL,
-                new HomeWidget.Position(1, 1)));
-        widgets.add(new HomeWidget("home.music", HomeWidget.Type.MUSIC, WidgetSize.MEDIUM,
-                new HomeWidget.Position(0, 2)));
+        widgets.add(new HomeWidget("home.battery", HomeWidget.Type.BATTERY, HomeWidget.Size.SQUARE,
+                new HomeWidget.Position(2, 1)));
+        widgets.add(new HomeWidget("home.music", HomeWidget.Type.MUSIC, HomeWidget.Size.WIDE,
+                new HomeWidget.Position(0, 3)));
         return widgets;
     }
 }

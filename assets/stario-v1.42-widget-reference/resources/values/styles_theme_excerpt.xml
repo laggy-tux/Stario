@@ -1,0 +1,71 @@
+    <style name="Animation.MaterialComponents.BottomSheetDialog" parent="@style/Animation.AppCompat.Dialog">
+        <item name="android:windowEnterAnimation">@anim/mtrl_bottom_sheet_slide_in</item>
+        <item name="android:windowExitAnimation">@anim/mtrl_bottom_sheet_slide_out</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Black" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ff868686</item>
+        <item name="colorOnPrimary">#fffdfdfd</item>
+        <item name="colorPrimary">#ff313131</item>
+        <item name="colorPrimaryVariant">#ff1c1c1c</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Blue" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ff6784bf</item>
+        <item name="colorOnPrimary">#fffefbff</item>
+        <item name="colorPrimary">#ff303133</item>
+        <item name="colorPrimaryVariant">#ff1b1b1f</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Cyan" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ff67b9bf</item>
+        <item name="colorOnPrimary">#fffbfbff</item>
+        <item name="colorPrimary">#ff303333</item>
+        <item name="colorPrimaryVariant">#ff1b1e1f</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Green" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ff73bf67</item>
+        <item name="colorOnPrimary">#fffbfffe</item>
+        <item name="colorPrimary">#ff303330</item>
+        <item name="colorPrimaryVariant">#ff1b1f1b</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Lime" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ffa7bf67</item>
+        <item name="colorOnPrimary">#fffbfffc</item>
+        <item name="colorPrimary">#ff323330</item>
+        <item name="colorPrimaryVariant">#ff1d1f1b</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Orange" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ffbf6d67</item>
+        <item name="colorOnPrimary">#fffffffb</item>
+        <item name="colorPrimary">#ff333030</item>
+        <item name="colorPrimaryVariant">#ff1f1c1b</item>
+    </style>
+    <style name="AppBottomSheetDialogTheme.Dark.Pink" parent="@style/Theme.Material3.DayNight.BottomSheetDialog">
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:navigationBarColor">?colorPrimaryVariant</item>
+        <item name="android:navigationBarDividerColor">?colorPrimaryVariant</item>
+        <item name="bottomSheetStyle">@style/AppModalStyle</item>
+        <item name="colorAccent">#ffb367bf</item>
+        <item name="colorOnPrimary">#fffffbfc</item>

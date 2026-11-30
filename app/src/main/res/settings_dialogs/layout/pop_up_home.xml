@@ -135,7 +135,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/dm_sans_medium"
                             android:letterSpacing="-0.03"
-                            android:text="@string/pinned_category"
+                            android:text="@string/icon_tray"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="20sp" />
 
@@ -157,6 +157,128 @@
                         android:id="@+id/pinned_category"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
+
+                </carbon.widget.LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:fontFamily="@font/dm_sans_regular"
+                    android:paddingTop="40dp"
+                    android:text="@string/icons"
+                    android:textColor="?attr/colorSecondary"
+                    android:textSize="16sp" />
+
+                <carbon.widget.LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/transparent_divider_small"
+                    android:orientation="vertical"
+                    android:showDividers="middle"
+                    android:transitionGroup="true"
+                    app:carbon_cornerRadius="20dp">
+
+                    <carbon.widget.LinearLayout
+                        android:id="@+id/home_icon_pack_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ripple"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="15dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="15dp"
+                        android:paddingBottom="7dp"
+                        app:carbon_cornerRadius="5dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_icons" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="0px" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_sans_medium"
+                                android:letterSpacing="-0.03"
+                                android:paddingTop="10dp"
+                                android:text="@string/tray_icon_pack"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="20sp" />
+
+                            <TextView
+                                android:id="@+id/home_icon_pack_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_sans_regular"
+                                android:paddingBottom="10dp"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="16sp" />
+
+                        </LinearLayout>
+
+                    </carbon.widget.LinearLayout>
+
+                    <carbon.widget.LinearLayout
+                        android:id="@+id/drawer_icon_pack_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/ripple"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="15dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="15dp"
+                        android:paddingBottom="7dp"
+                        app:carbon_cornerRadius="5dp">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_icons" />
+
+                        <Space
+                            android:layout_width="10dp"
+                            android:layout_height="0px" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_sans_medium"
+                                android:letterSpacing="-0.03"
+                                android:paddingTop="10dp"
+                                android:text="@string/drawer_icon_pack"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="20sp" />
+
+                            <TextView
+                                android:id="@+id/drawer_icon_pack_name"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/dm_sans_regular"
+                                android:paddingBottom="10dp"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textSize="16sp" />
+
+                        </LinearLayout>
+
+                    </carbon.widget.LinearLayout>
 
                 </carbon.widget.LinearLayout>
 
@@ -204,46 +326,6 @@
                             android:textSize="20sp" />
 
                     </carbon.widget.RelativeLayout>
-
-                    <carbon.widget.LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/ripple"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingLeft="15dp"
-                        android:paddingTop="6dp"
-                        android:paddingBottom="6dp"
-                        app:carbon_cornerRadius="5dp">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_opacity" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginRight="10dp"
-                            android:ellipsize="end"
-                            android:fontFamily="@font/dm_sans_medium"
-                            android:letterSpacing="-0.03"
-                            android:lines="1"
-                            android:maxLines="1"
-                            android:text="@string/background"
-                            android:textColor="?attr/colorOnSurface"
-                            android:textSize="20sp" />
-
-                        <com.google.android.material.slider.Slider
-                            android:id="@+id/background_slider"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:padding="0dp"
-                            app:labelBehavior="gone"
-                            app:tickVisible="false"/>
-
-                    </carbon.widget.LinearLayout>
 
                     <carbon.widget.RelativeLayout
                         android:id="@+id/imperial_clock_container"

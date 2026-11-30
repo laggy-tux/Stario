@@ -39,12 +39,20 @@ public class IconsRecyclerAdapter extends RecyclerView.Adapter<IconsRecyclerAdap
     private final ThemedActivity activity;
     private final View.OnClickListener listener;
     private final IconPackManager manager;
+    private final IconPackManager.Surface surface;
 
     public IconsRecyclerAdapter(ThemedActivity activity,
+                                View.OnClickListener listener) {
+        this(activity, IconPackManager.Surface.DRAWER, listener);
+    }
+
+    public IconsRecyclerAdapter(ThemedActivity activity,
+                                IconPackManager.Surface surface,
                                 View.OnClickListener listener) {
         this.activity = activity;
         this.listener = listener;
         this.manager = IconPackManager.from(activity);
+        this.surface = surface;
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
@@ -80,7 +88,7 @@ public class IconsRecyclerAdapter extends RecyclerView.Adapter<IconsRecyclerAdap
                                     activity.getResources().getString(R.string.components))));
 
             viewHolder.itemView.setOnClickListener(v -> {
-                manager.setActiveIconPack(pack);
+                manager.setActiveIconPack(pack, surface);
 
                 if (listener != null) {
                     listener.onClick(v);
@@ -93,7 +101,7 @@ public class IconsRecyclerAdapter extends RecyclerView.Adapter<IconsRecyclerAdap
             viewHolder.count.setVisibility(View.GONE);
 
             viewHolder.itemView.setOnClickListener(v -> {
-                manager.setActiveIconPack(null);
+                manager.setActiveIconPack(null, surface);
 
                 if (listener != null) {
                     listener.onClick(v);

@@ -70,6 +70,11 @@ import java.util.concurrent.Future;
 
 public class Weather extends GlanceDialogExtension {
     public static final String ACTION_REQUEST_UPDATE = "com.stario.REQUEST_UPDATE";
+    public static final String ACTION_FORECAST_UPDATED = "com.stario.FORECAST_UPDATED";
+    public static final String EXTRA_ICON_CODE = "com.stario.EXTRA_ICON_CODE";
+    public static final String EXTRA_TEMPERATURE = "com.stario.EXTRA_TEMPERATURE";
+    public static final String FORECAST_ICON_CACHE_KEY = "com.stario.GREETING_FORECAST_ICON";
+    public static final String FORECAST_TEMPERATURE_CACHE_KEY = "com.stario.GREETING_FORECAST_TEMPERATURE";
     public static final String PRECISE_LOCATION = "com.stario.PRECISE_LOCATION";
     public static final String FORECAST_KEY = "com.stario.WEATHER_FORECAST";
     public static final String IMPERIAL_KEY = "com.stario.IMPERIAL";
@@ -560,8 +565,18 @@ public class Weather extends GlanceDialogExtension {
 
                     int index = getFirstIndexInTime();
 
-                    if (index > 0) {
-                        UiUtils.post(() -> preview.update(this.weatherData.get(index)));
+                    if (index >= 0) {
+                        Data currentForecast = this.weatherData.get(index);
+                        weatherPreferences.edit()
+                                .putString(FORECAST_ICON_CACHE_KEY, currentForecast.iconCode)
+                                .putLong(FORECAST_TEMPERATURE_CACHE_KEY,
+                                        Double.doubleToRawLongBits(currentForecast.temperature))
+                                .apply();
+                        UiUtils.post(() -> preview.update(currentForecast));
+                        LocalBroadcastManager.getInstance(activity).sendBroadcast(
+                                new Intent(ACTION_FORECAST_UPDATED)
+                                        .putExtra(EXTRA_ICON_CODE, currentForecast.iconCode)
+                                        .putExtra(EXTRA_TEMPERATURE, currentForecast.temperature));
                     }
 
                     String addressName = weatherPreferences.getString(LOCATION_NAME, null);
@@ -590,7 +605,7 @@ public class Weather extends GlanceDialogExtension {
     private void updateData() {
         int index = getFirstIndexInTime();
 
-        if (index > 0) {
+        if (index >= 0) {
             Data data = weatherData.get(index);
 
             icon.setImageResource(getIcon(data.iconCode));
@@ -659,30 +674,42 @@ public class Weather extends GlanceDialogExtension {
     }
 
     public static int getIcon(String iconCode) {
-        Calendar calendar = Calendar.getInstance();
-
-        Location location = new Location(lat, lon);
-        SunriseSunsetCalculator calculator =
-                new SunriseSunsetCalculator(location, calendar.getTimeZone());
-
-        Calendar sunrise = calculator.getOfficialSunriseCalendarForDate(calendar);
-        Calendar sunset = calculator.getOfficialSunsetCalendarForDate(calendar);
-
         HashMap<Integer, Integer> dataForCode = WEATHER_RESOURCES.get(iconCode);
-
         if (dataForCode == null) {
             return R.drawable.unavailable;
         }
 
-        Integer icon;
-        if (sunrise.getTimeInMillis() < calendar.getTimeInMillis() &&
-                calendar.getTimeInMillis() < sunset.getTimeInMillis()) {
-            icon = dataForCode.getOrDefault(DAY, R.drawable.unavailable);
-        } else {
-            icon = dataForCode.getOrDefault(NIGHT, R.drawable.unavailable);
+        Calendar calendar = Calendar.getInstance();
+        Integer icon = dataForCode.getOrDefault(
+                isDaytime(calendar) ? DAY : NIGHT, R.drawable.unavailable);
+        return icon != null ? icon : R.drawable.unavailable;
+    }
+
+    private static boolean isDaytime(Calendar calendar) {
+        double latitude = lat;
+        double longitude = lon;
+        if (!Double.isFinite(latitude) || !Double.isFinite(longitude) ||
+                latitude <= -90 || latitude >= 90 || longitude < -180 || longitude > 180) {
+            return isLocalDaytime(calendar);
         }
 
-        return icon != null ? icon : 0;
+        try {
+            Location location = new Location(latitude, longitude);
+            SunriseSunsetCalculator calculator =
+                    new SunriseSunsetCalculator(location, calendar.getTimeZone());
+            Calendar sunrise = calculator.getOfficialSunriseCalendarForDate(calendar);
+            Calendar sunset = calculator.getOfficialSunsetCalendarForDate(calendar);
+            long now = calendar.getTimeInMillis();
+            return sunrise.getTimeInMillis() < now && now < sunset.getTimeInMillis();
+        } catch (NumberFormatException exception) {
+            Log.w(TAG, "Could not calculate sunrise/sunset; using local time", exception);
+            return isLocalDaytime(calendar);
+        }
+    }
+
+    private static boolean isLocalDaytime(Calendar calendar) {
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        return hour >= 6 && hour < 18;
     }
 
     public static int getSummary(String iconCode) {

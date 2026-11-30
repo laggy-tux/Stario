@@ -19,12 +19,11 @@ package com.stario.launcher.activities.launcher.widgets;
 
 import androidx.annotation.NonNull;
 
-import com.stario.launcher.sheet.widgets.WidgetSize;
-
 import java.util.Objects;
 
 public class HomeWidget {
     public enum Type {
+        GREETING,
         TIME,
         BATTERY,
         MUSIC
@@ -32,10 +31,10 @@ public class HomeWidget {
 
     public String id;
     public Type type;
-    public WidgetSize size;
+    public Size size;
     public Position position;
 
-    public HomeWidget(String id, Type type, WidgetSize size, Position position) {
+    public HomeWidget(String id, Type type, Size size, Position position) {
         this.id = Objects.requireNonNull(id);
         this.type = Objects.requireNonNull(type);
         this.size = Objects.requireNonNull(size);
@@ -46,6 +45,24 @@ public class HomeWidget {
         return id != null && !id.isEmpty() && type != null && size != null &&
                 size.width > 0 && size.height > 0 && position != null &&
                 position.column >= 0 && position.row >= 0;
+    }
+
+    public enum Size {
+        SMALL(1, 1),
+        MEDIUM(2, 1),
+        LARGE(2, 2),
+        XLARGE(2, 3),
+        HEADER(4, 1),
+        SQUARE(2, 2),
+        WIDE(4, 2);
+
+        public final int width;
+        public final int height;
+
+        Size(int width, int height) {
+            this.width = width;
+            this.height = height;
+        }
     }
 
     public static class Position {

@@ -38,14 +38,8 @@ import androidx.core.math.MathUtils;
 
 import com.stario.launcher.R;
 import com.stario.launcher.activities.launcher.sheets.LauncherSheets;
-import com.stario.launcher.activities.launcher.widgets.ClockWidget;
 import com.stario.launcher.activities.launcher.widgets.HomeWidgetHost;
 import com.stario.launcher.activities.launcher.widgets.SearchWidget;
-import com.stario.launcher.activities.launcher.widgets.glance.Glance;
-import com.stario.launcher.activities.launcher.widgets.glance.GlanceDialogExtension;
-import com.stario.launcher.activities.launcher.widgets.glance.extensions.calendar.Calendar;
-import com.stario.launcher.activities.launcher.widgets.glance.extensions.media.Media;
-import com.stario.launcher.activities.launcher.widgets.glance.extensions.weather.Weather;
 import com.stario.launcher.activities.launcher.widgets.pins.PinnedCategory;
 import com.stario.launcher.activities.settings.Settings;
 import com.stario.launcher.preferences.Vibrations;
@@ -75,14 +69,12 @@ public class Launcher extends ThemedActivity {
     private DynamicGridLayout container;
     private ClosingAnimationView main;
     private SearchWidget searchWidget;
-    private ClockWidget clockWidget;
     private HomeWidgetHost homeWidgetHost;
     private HomeWatcher homeWatcher;
     private boolean showWhenLocked;
     private View statusBarContrast;
     private View navBarContrast;
     private View decorView;
-    private Glance glance;
 
     public Launcher() {
     }
@@ -199,9 +191,7 @@ public class Launcher extends ThemedActivity {
 
         LauncherSheets.attach(this, this::animateSheet);
         attachPinnedCategory(container);
-        attachGlance(container);
         attachSearch(container);
-        attachClock(container);
         attachHomeWidgets(container);
     }
 
@@ -214,11 +204,6 @@ public class Launcher extends ThemedActivity {
         );
     }
 
-    private void attachClock(DynamicGridLayout container) {
-        clockWidget = new ClockWidget(this);
-        clockWidget.attach(container);
-    }
-
     private void attachSearch(DynamicGridLayout container) {
         searchWidget = new SearchWidget(this);
         searchWidget.attach(container);
@@ -227,19 +212,6 @@ public class Launcher extends ThemedActivity {
     private void attachHomeWidgets(DynamicGridLayout container) {
         homeWidgetHost = new HomeWidgetHost(this);
         homeWidgetHost.attach(container);
-    }
-
-    private void attachGlance(DynamicGridLayout container) {
-        glance = new Glance(this);
-        glance.attach(container);
-
-        GlanceDialogExtension.TransitionListener listener =
-                slideOffset -> animateSheet(slideOffset, false, false);
-
-        Calendar calendar = new Calendar();
-        glance.attachViewExtension(calendar);
-        glance.attachDialogExtension(new Media(), listener);
-        glance.attachDialogExtension(new Weather(), listener);
     }
 
     public void displayLauncherOptions(Launcher activity, SheetsFocusController controller) {
@@ -334,7 +306,6 @@ public class Launcher extends ThemedActivity {
         boolean value = slideOffset < 0.5f ||
                 getAttributeData(android.R.attr.windowLightStatusBar) == 0;
         controller.updateSheetSystemUI(value);
-        glance.updateSheetSystemUI(value);
 
         float targetAlpha = 1f - slideOffset * slideOffset * 4f;
         slideOffset = slideOffset * slideOffset;
@@ -384,7 +355,6 @@ public class Launcher extends ThemedActivity {
 
         pinnedCategory.detach();
         searchWidget.detach();
-        clockWidget.detach();
         homeWidgetHost.detach(container);
 
         super.onDestroy();
@@ -392,7 +362,6 @@ public class Launcher extends ThemedActivity {
 
     @Override
     protected void onResume() {
-        glance.update();
         updateWallpaperZoom(0f);
 
         View root = getRoot();
@@ -502,7 +471,7 @@ public class Launcher extends ThemedActivity {
 
     @Override
     public boolean hasWindowFocus() {
-        return super.hasWindowFocus() || !(controller.hasSheetFocus() || glance.hasFocus());
+        return super.hasWindowFocus() || !controller.hasSheetFocus();
     }
 
     @Override

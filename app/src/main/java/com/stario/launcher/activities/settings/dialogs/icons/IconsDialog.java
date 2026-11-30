@@ -34,6 +34,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.divider.MaterialDividerItemDecoration;
 import com.google.android.material.slider.Slider;
 import com.stario.launcher.R;
+import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.dialogs.ActionDialog;
@@ -60,13 +61,20 @@ public class IconsDialog extends ActionDialog {
     public static final String EXTRA_PATH_ALGORITHM = "com.stario.IconsDialog.PATH_ALGORITHM";
     private final LocalBroadcastManager localBroadcastManager;
     private final SharedPreferences preferences;
+    private final IconPackManager.Surface surface;
     private IconsRecyclerAdapter adapter;
 
     public IconsDialog(@NonNull ThemedActivity activity) {
+        this(activity, IconPackManager.Surface.DRAWER);
+    }
+
+    public IconsDialog(@NonNull ThemedActivity activity,
+                       @NonNull IconPackManager.Surface surface) {
         super(activity);
 
         this.localBroadcastManager = LocalBroadcastManager.getInstance(activity);
         this.preferences = activity.getApplicationContext().getSharedPreferences(Entry.ICONS);
+        this.surface = surface;
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -108,7 +116,7 @@ public class IconsDialog extends ActionDialog {
             }
         });
 
-        adapter = new IconsRecyclerAdapter(activity, v -> dismiss());
+        adapter = new IconsRecyclerAdapter(activity, surface, v -> dismiss());
 
         slider.setValueFrom(0);
         slider.setValueTo(1);

@@ -1,0 +1,17 @@
+    <attr name="centerCircleColor" format="color" />
+    <attr name="centerCircleRadius" format="dimension" />
+    <attr name="clockFaceColor" format="color" />
+    <attr name="hourHandColor" format="color" />
+    <attr name="hourHandWidth" format="dimension" />
+    <attr name="minuteHandColor" format="color" />
+    <attr name="minuteHandWidth" format="dimension" />
+    <attr name="numberTextColor" format="color" />
+    <attr name="numberTextSize" format="dimension" />
+    <attr name="sweepHandColor" format="color" />
+    <attr name="sweepHandWidth" format="dimension" />
+    <attr name="dotColor" format="color" />
+    <attr name="enableProgressAnimation" format="boolean" />
+    <attr name="progressBackgroundColor" format="color" />
+    <attr name="progressColor" format="color" />
+    <attr name="progressStrokeWidth" format="dimension" />
+    <attr name="textColorProgress" format="color" />

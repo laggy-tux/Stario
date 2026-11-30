@@ -41,3 +41,19 @@
 - Replaced the Battery placeholder with `BatteryWidgetView`: a theme-colored circular progress ring, centered phone outline, localized bold percentage, and an overlaid bolt while charging or full. The ring track uses the accent role at low alpha; all geometry is dimension-resource-backed.
 - The host registers for sticky `ACTION_BATTERY_CHANGED` while the launcher is started and unregisters on stop/detach. Initial battery state draws without animation; subsequent level changes animate over 250 ms.
 - **Verification:** `:app:assembleDebug` succeeded and the Pixel 7 showed the sticky 100% reading. Simulated discharge updated the display and ring to 57%; simulated charging showed the bolt without changing layout size. Battery simulation was reset afterward. The UI hierarchy helper failed, so validation used screenshots.
+
+## Greeting and legacy homescreen cleanup
+
+- Added a registry-backed Greeting widget with a time-of-day greeting and localized date line, styled as an uncarded header to match the reference. It is dynamically theme-colored and autosizes the greeting text.
+- The default layout now places a full-width Greeting above square Time + Battery cards and a full-width Music card below. Existing widget lists are migrated to these four-column spans and positions. A new grid-layout key namespace avoids stale positions from the removed legacy layout; subsequent user rearrangements persist normally.
+- Removed the legacy stylized clock and Glance date/weather pill from Launcher attachment, so neither appears on the homescreen. Their implementation files are retained; the existing Time and Battery cards remain as the active clock and phone-charging widgets.
+- The launcher previously detached Glance, including its inline Calendar, Media, and Weather previews/dialog entry points.
+- **Verification:** `:app:assembleDebug` succeeded. Deployed to the Pixel 7 emulator; the homescreen showed the greeting header, Time and Battery side by side, and Music below. The legacy stylized clock and Glance pill were absent after relaunch.
+
+### Phase 5: Decouple the music player
+
+- Replaced the Music placeholder with a standalone card containing rounded album art, playback status, track title, and artist. The card reads Material theme roles and dimension resources.
+- The existing `Media` class still selects/observes active media sessions and supplies track metadata/artwork; its widget listener surfaces active paused sessions as `PAUSED`. The card fades/scales away when no selected media session is available or the existing media feature is disabled, and stays hidden without a session. Listener registrations are tied to the launcher start/stop lifecycle.
+- The home grid now uses square cells, making the `2x2` Time/Battery spans square and the `4x2` Music span a 2:1 card. Time and battery use the reference pack's Schibsted Grotesk Black; the Music label/title/artist use bundled DM Sans Medium/Bold/Regular faces. The standalone player also reuses the existing media transport action for play/pause.
+- The Phase 4 cleanup detached Glance entirely, so the date/weather pill itself is currently absent. No music UI is nested in it; restoring that pill is unresolved and was not guessed as part of this phase.
+- **Verification:** `:app:assembleDebug` succeeded and the updated launcher was deployed to the Pixel 7 emulator. With an active playing session, the standalone card displayed album art, `PLAYING`, title, and artist. Pausing the emulator's test session removed the session from the system, and the card disappeared while Time and Battery remained; a retained-but-paused active session was not available to verify manually.

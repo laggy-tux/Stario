@@ -251,7 +251,10 @@ public class Settings extends ThemedActivity {
                     dialog = new HomeScreenDialog(Settings.this);
                 }
 
-                dialog.setOnDismissListener((d) -> showing = false);
+                dialog.setOnDismissListener((d) -> {
+                    updateIconPackName();
+                    showing = false;
+                });
 
                 if (!showing) {
                     dialog.show();
@@ -451,7 +454,7 @@ public class Settings extends ThemedActivity {
 
     private void initFooterLinks() {
         //noinspection SetTextI18n
-        ((TextView) findViewById(R.id.version)).setText(BuildConfig.VERSION_NAME + " • Răzvan Albu");
+        ((TextView) findViewById(R.id.version)).setText(BuildConfig.VERSION_NAME + " • Joy Yahshua");
 
         findViewById(R.id.about).setOnClickListener(view -> {
             Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
@@ -478,9 +481,7 @@ public class Settings extends ThemedActivity {
             }
         });
 
-        setupUrlButton(R.id.github, "https://github.com/albu-razvan/Stario");
-        setupUrlButton(R.id.website, "https://www.razvanalbu.com");
-        setupUrlButton(R.id.discord, "https://discord.gg/WuVapMt9gY");
+        setupUrlButton(R.id.github, "https://github.com/laggy-tux/Stario");
     }
 
     // Helpers

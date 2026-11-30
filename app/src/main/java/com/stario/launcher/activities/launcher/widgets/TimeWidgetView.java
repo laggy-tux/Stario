@@ -22,7 +22,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
@@ -70,23 +69,20 @@ public final class TimeWidgetView extends LinearLayout {
     public TimeWidgetView(@NonNull Context context) {
         super(context);
         setOrientation(VERTICAL);
-        setGravity(Gravity.CENTER_HORIZONTAL);
+        setGravity(Gravity.CENTER);
 
         timeText = new TextView(context);
         timeText.setGravity(Gravity.CENTER);
         timeText.setSingleLine(true);
         timeText.setIncludeFontPadding(false);
-        timeText.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        timeText.setTypeface(WidgetFonts.googleSansDisplay(context));
         timeText.setFontFeatureSettings("'tnum'");
         timeText.setTextColor(MaterialColors.getColor(
                 timeText, com.google.android.material.R.attr.colorOnSurface));
-        timeText.setAutoSizeTextTypeUniformWithConfiguration(
-                Math.round(getResources().getDimension(R.dimen.home_widget_time_min_text_size)),
-                Math.round(getResources().getDimension(R.dimen.home_widget_time_max_text_size)),
-                Math.round(getResources().getDimension(R.dimen.home_widget_time_text_size_step)),
-                TypedValue.COMPLEX_UNIT_PX);
+        timeText.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.home_widget_time_text_size));
         addView(timeText, new LayoutParams(
-                LayoutParams.MATCH_PARENT, 0, 1f));
+                LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         timeChip = new TextView(context);
         timeChip.setGravity(Gravity.CENTER);
@@ -96,6 +92,7 @@ public final class TimeWidgetView extends LinearLayout {
                 getResources().getDimension(R.dimen.home_widget_time_chip_text_size));
         timeChip.setTextColor(MaterialColors.getColor(
                 timeChip, com.google.android.material.R.attr.colorOnSurface));
+        timeChip.setTypeface(WidgetFonts.googleSans(context, 500));
         timeChip.setMinHeight(getResources().getDimensionPixelSize(
                 R.dimen.home_widget_time_chip_min_height));
         int horizontalPadding = getResources().getDimensionPixelSize(

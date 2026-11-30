@@ -36,7 +36,6 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.materialswitch.MaterialSwitch;
-import com.google.android.material.slider.Slider;
 import com.stario.launcher.R;
 import com.stario.launcher.Stario;
 import com.stario.launcher.activities.launcher.widgets.ClockWidget;
@@ -46,7 +45,9 @@ import com.stario.launcher.activities.launcher.widgets.glance.extensions.weather
 import com.stario.launcher.activities.launcher.widgets.pins.PinnedCategory;
 import com.stario.launcher.activities.settings.dialogs.location.LocationDialog;
 import com.stario.launcher.activities.settings.dialogs.pin.PinnedCategoryDialog;
+import com.stario.launcher.activities.settings.dialogs.icons.IconsDialog;
 import com.stario.launcher.apps.CategoryManager;
+import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.common.StylizedClockView;
@@ -102,6 +103,7 @@ public class HomeScreenDialog extends ActionDialog {
         lockSwitch = root.findViewById(R.id.lock);
 
         initGeneralSection();
+        initIconPackSection();
         initClockSection();
         initWeatherSection();
         initGestureSection();
@@ -178,6 +180,53 @@ public class HomeScreenDialog extends ActionDialog {
         });
     }
 
+    private void initIconPackSection() {
+        TextView trayPackName = root.findViewById(R.id.home_icon_pack_name);
+        TextView drawerPackName = root.findViewById(R.id.drawer_icon_pack_name);
+
+        updateIconPackName(trayPackName, IconPackManager.Surface.HOME);
+        updateIconPackName(drawerPackName, IconPackManager.Surface.DRAWER);
+
+        root.findViewById(R.id.home_icon_pack_container).setOnClickListener(
+                iconPackClickListener(IconPackManager.Surface.HOME, trayPackName));
+        root.findViewById(R.id.drawer_icon_pack_container).setOnClickListener(
+                iconPackClickListener(IconPackManager.Surface.DRAWER, drawerPackName));
+    }
+
+    private View.OnClickListener iconPackClickListener(IconPackManager.Surface surface,
+                                                        TextView packName) {
+        return new View.OnClickListener() {
+            private IconsDialog dialog;
+            private boolean showing;
+
+            @Override
+            public void onClick(View view) {
+                if (dialog == null) {
+                    dialog = new IconsDialog(activity, surface);
+                    dialog.setOnDismissListener(d -> {
+                        updateIconPackName(packName, surface);
+                        showing = false;
+                    });
+                }
+
+                if (!showing) {
+                    dialog.show();
+                    showing = true;
+                }
+            }
+        };
+    }
+
+    private void updateIconPackName(TextView view, IconPackManager.Surface surface) {
+        IconPackManager manager = IconPackManager.from(activity);
+        IconPackManager.IconPack pack = manager.getPack(manager.getActivePackPackageName(surface));
+        if (pack != null) {
+            view.setText(pack.getLabel());
+        } else {
+            view.setText(R.string.default_text);
+        }
+    }
+
     private void initClockSection() {
         setupSwitch(root.findViewById(R.id.clock), root.findViewById(R.id.clock_container),
                 settingsPrefs.getBoolean(ClockWidget.CLOCK_WIDGET_KEY, true),
@@ -185,18 +234,6 @@ public class HomeScreenDialog extends ActionDialog {
                         settingsPrefs.edit()
                                 .putBoolean(ClockWidget.CLOCK_WIDGET_KEY, checked)
                                 .apply());
-
-        Slider slider = root.findViewById(R.id.background_slider);
-
-        slider.setValueFrom(0);
-        slider.setValueTo(255);
-        slider.setStepSize(1);
-
-        slider.setValue(clockPrefs.getInt(StylizedClockView.BACKGROUND_ALPHA_KEY, 0));
-
-        slider.addOnChangeListener((s, value, fromUser) -> clockPrefs.edit()
-                .putInt(StylizedClockView.BACKGROUND_ALPHA_KEY, (int) value)
-                .apply());
 
         setupSwitch(root.findViewById(R.id.imperial_clock), root.findViewById(R.id.imperial_clock_container),
                 clockPrefs.getBoolean(StylizedClockView.IMPERIAL_KEY, Utils.isSystemUsingImperial(activity)),

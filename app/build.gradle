@@ -18,7 +18,7 @@ android {
         minSdkVersion 29
         targetSdkVersion 36
         versionCode 97
-        versionName '2.16'
+        versionName 'v2.20'
     }
 
     signingConfigs {

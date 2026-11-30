@@ -24,6 +24,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -65,6 +66,7 @@ import com.stario.launcher.activities.launcher.widgets.glance.GlanceDialogExtens
 import com.stario.launcher.activities.launcher.widgets.glance.GlanceViewExtension;
 import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.services.NotificationService;
+import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.common.glance.GlanceConstraintLayout;
 import com.stario.launcher.ui.common.media.SliderComposeView;
 import com.stario.launcher.ui.utils.animation.Animation;
@@ -78,6 +80,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import jp.wasabeef.glide.transformations.CropSquareTransformation;
 
@@ -94,8 +97,12 @@ public class Media extends GlanceDialogExtension {
 
     private final MediaSessionManager.OnActiveSessionsChangedListener sessionsChangedListener;
     private final Map<MediaController, MediaController.Callback> controllerCallbacks;
+    private final List<WidgetListener> widgetListeners;
+    private final SharedPreferences.OnSharedPreferenceChangeListener widgetPreferenceListener;
 
     private MediaSessionManager mediaSessionManager;
+    private WidgetTrack widgetTrack;
+    private boolean widgetTracking;
     private boolean sessionsListenerRegistered;
     private ConstraintLayout coverParent;
     private SliderComposeView slider;
@@ -121,7 +128,15 @@ public class Media extends GlanceDialogExtension {
         this.lastArtist = "";
         this.sessionsListenerRegistered = false;
         this.controllerCallbacks = new HashMap<>();
+        this.widgetListeners = new CopyOnWriteArrayList<>();
+        this.widgetTrack = null;
+        this.widgetTracking = false;
         this.handler = new Handler(Looper.getMainLooper());
+        this.widgetPreferenceListener = (preferences, key) -> {
+            if (PREFERENCE_ENTRY.equals(key)) {
+                handler.post(this::update);
+            }
+        };
 
         this.sessionsChangedListener = controllers -> {
             handler.post(this::update);
@@ -244,8 +259,52 @@ public class Media extends GlanceDialogExtension {
         attemptSessionListenerRegistration();
     }
 
-    private void attemptSessionListenerRegistration() {
+    public void startWidgetTracking(@NonNull Context hostContext) {
+        if (!(hostContext instanceof ThemedActivity)) {
+            throw new IllegalArgumentException("Media widgets require a ThemedActivity context.");
+        }
+        activity = (ThemedActivity) hostContext;
         if (mediaSessionManager == null) {
+            mediaSessionManager = (MediaSessionManager) activity.getSystemService(
+                    Context.MEDIA_SESSION_SERVICE);
+        }
+        if (!widgetTracking) {
+            widgetTracking = true;
+            activity.getApplicationContext().getSettings()
+                    .registerOnSharedPreferenceChangeListener(widgetPreferenceListener);
+        }
+        attemptSessionListenerRegistration();
+        update();
+    }
+
+    public void stopWidgetTracking() {
+        if (widgetTracking && activity != null) {
+            activity.getApplicationContext().getSettings()
+                    .unregisterOnSharedPreferenceChangeListener(widgetPreferenceListener);
+            widgetTracking = false;
+        }
+        if (mediaSessionManager != null && sessionsListenerRegistered) {
+            mediaSessionManager.removeOnActiveSessionsChangedListener(sessionsChangedListener);
+            sessionsListenerRegistered = false;
+        }
+        for (Map.Entry<MediaController, MediaController.Callback> entry : controllerCallbacks.entrySet()) {
+            entry.getKey().unregisterCallback(entry.getValue());
+        }
+        controllerCallbacks.clear();
+        handler.removeCallbacksAndMessages(null);
+    }
+
+    public void addWidgetListener(@NonNull WidgetListener listener) {
+        widgetListeners.add(listener);
+        listener.onTrackChanged(widgetTrack);
+    }
+
+    public void removeWidgetListener(@NonNull WidgetListener listener) {
+        widgetListeners.remove(listener);
+    }
+
+    private void attemptSessionListenerRegistration() {
+        if (mediaSessionManager == null || sessionsListenerRegistered) {
             return;
         }
 
@@ -261,24 +320,14 @@ public class Media extends GlanceDialogExtension {
 
     @Override
     public void onDestroy() {
-        if (mediaSessionManager != null && sessionsListenerRegistered) {
-            mediaSessionManager.removeOnActiveSessionsChangedListener(sessionsChangedListener);
-            sessionsListenerRegistered = false;
-        }
-
-        for (Map.Entry<MediaController, MediaController.Callback> entry : controllerCallbacks.entrySet()) {
-            entry.getKey().unregisterCallback(entry.getValue());
-        }
-
-        controllerCallbacks.clear();
-        handler.removeCallbacksAndMessages(null);
-
+        stopWidgetTracking();
+        widgetListeners.clear();
         super.onDestroy();
     }
 
     @SuppressLint("ClickableViewAccessibility")
     public void update() {
-        if (activity == null ||
+        if (activity == null || mediaSessionManager == null ||
                 !NotificationManagerCompat
                         .getEnabledListenerPackages(activity)
                         .contains(BuildConfig.APPLICATION_ID) ||
@@ -432,32 +481,24 @@ public class Media extends GlanceDialogExtension {
             return;
         }
 
-        if (!isShowing()) {
-            reset();
-
-            return;
-        }
-
         MediaMetadata metadata = session.getMetadata();
         if (metadata == null) {
+            publishWidgetTrack(null);
+            return;
+        }
+        publishWidgetTrack(metadata);
+
+        if (!isShowing()) {
+            if (song != null) {
+                reset();
+            }
             return;
         }
 
         playPause.setOnClickListener(view -> {
-            if (session != null) {
-                Vibrations.getInstance().vibrate();
-
-                PlaybackState playbackState = session.getPlaybackState();
-
-                if (playbackState != null) {
-                    if (playbackState.getState() == PlaybackState.STATE_PLAYING) {
-                        session.getTransportControls().pause();
-                    } else {
-                        session.getTransportControls().play();
-                    }
-
-                    view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
-                }
+            if (session != null && session.getPlaybackState() != null) {
+                togglePlayback();
+                view.startAnimation(AnimationUtils.loadAnimation(activity, R.anim.bounce));
             }
         });
 
@@ -608,6 +649,10 @@ public class Media extends GlanceDialogExtension {
     }
 
     private void reset() {
+        if (playPause == null || song == null || artist == null || cover == null) {
+            return;
+        }
+
         playPause.setOnClickListener(null);
         rewind.setOnClickListener(null);
         skip.setOnClickListener(null);
@@ -707,7 +752,8 @@ public class Media extends GlanceDialogExtension {
     }
 
     public void updatePlaybackState() {
-        if (session != null) {
+        publishWidgetTrack(session == null ? null : session.getMetadata());
+        if (session != null && playPause != null && slider != null) {
             PlaybackState playbackState = session.getPlaybackState();
 
             if (playbackState != null) {
@@ -744,8 +790,27 @@ public class Media extends GlanceDialogExtension {
         }
     }
 
+    public void togglePlayback() {
+        if (session == null) {
+            return;
+        }
+
+        PlaybackState playbackState = session.getPlaybackState();
+        if (playbackState == null) {
+            return;
+        }
+
+        Vibrations.getInstance().vibrate();
+        if (playbackState.getState() == PlaybackState.STATE_PLAYING) {
+            session.getTransportControls().pause();
+        } else {
+            session.getTransportControls().play();
+        }
+    }
+
     public void disable() {
         session = null;
+        publishWidgetTrack(null);
         preview.setEnabled(isEnabled());
 
         if (isShowing()) {
@@ -761,6 +826,69 @@ public class Media extends GlanceDialogExtension {
             });
 
             urgentHide();
+        }
+    }
+
+    private void publishWidgetTrack(@Nullable MediaMetadata metadata) {
+        if (session == null || metadata == null) {
+            widgetTrack = null;
+        } else {
+            String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
+            title = title == null ? "" : title.trim();
+
+            String artistName = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
+            artistName = artistName == null || artistName.isEmpty()
+                    ? activity.getString(R.string.unknown_artist) : artistName.trim();
+
+            String artworkUri = metadata.getString(MediaMetadata.METADATA_KEY_ART_URI);
+            if (artworkUri == null || artworkUri.isBlank()) {
+                artworkUri = metadata.getString(MediaMetadata.METADATA_KEY_ALBUM_ART_URI);
+            }
+            if (artworkUri == null || artworkUri.isBlank()) {
+                artworkUri = metadata.getString(MediaMetadata.METADATA_KEY_DISPLAY_ICON_URI);
+            }
+
+            Bitmap artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
+            if (isSmallArtwork(artwork)) {
+                artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+            }
+            if (isSmallArtwork(artwork)) {
+                artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+            }
+
+            PlaybackState state = session.getPlaybackState();
+            widgetTrack = new WidgetTrack(title, artistName, artworkUri, artwork,
+                    state != null && state.getState() == PlaybackState.STATE_PLAYING);
+        }
+
+        for (WidgetListener listener : widgetListeners) {
+            listener.onTrackChanged(widgetTrack);
+        }
+    }
+
+    private static boolean isSmallArtwork(@Nullable Bitmap bitmap) {
+        return bitmap == null || bitmap.getWidth() < MIN_BITMAP_SIZE ||
+                bitmap.getHeight() < MIN_BITMAP_SIZE;
+    }
+
+    public interface WidgetListener {
+        void onTrackChanged(@Nullable WidgetTrack track);
+    }
+
+    public static final class WidgetTrack {
+        public final String title;
+        public final String artist;
+        @Nullable public final String artworkUri;
+        @Nullable public final Bitmap artwork;
+        public final boolean playing;
+
+        private WidgetTrack(String title, String artist, @Nullable String artworkUri,
+                            @Nullable Bitmap artwork, boolean playing) {
+            this.title = title;
+            this.artist = artist;
+            this.artworkUri = artworkUri;
+            this.artwork = artwork;
+            this.playing = playing;
         }
     }
 

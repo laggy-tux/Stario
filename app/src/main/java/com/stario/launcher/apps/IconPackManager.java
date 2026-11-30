@@ -38,8 +38,6 @@ import com.stario.launcher.BuildConfig;
 import com.stario.launcher.Stario;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.themes.ThemedActivity;
-import com.stario.launcher.ui.icons.AdaptiveIconView;
-import com.stario.launcher.ui.icons.PathCornerTreatmentAlgorithm;
 import com.stario.launcher.ui.utils.UiUtils;
 import com.stario.launcher.utils.ImageUtils;
 import com.stario.launcher.utils.Utils;
@@ -60,6 +58,12 @@ import java.util.concurrent.ExecutionException;
 
 public final class IconPackManager {
     public static final String ICON_PACK_ENTRY = "com.stario.ICON_PACK";
+    public static final String HOME_ICON_PACK_ENTRY = "com.stario.ICON_PACK_HOME";
+
+    public enum Surface {
+        HOME,
+        DRAWER
+    }
 
     private static final String JSON_ICON_PACK = "pack";
     private static final String JSON_ICON_DRAWABLE_NAME = "drawable";
@@ -79,7 +83,6 @@ public final class IconPackManager {
     private final ArrayList<IconPack> iconPacks;
     private final LauncherApps launcherApps;
     private OnChangeListener listener;
-    private IconPack activeIconPack;
 
     private IconPackManager(Stario stario, OnChangeListener listener) {
         this.iconPacks = new ArrayList<>();
@@ -88,7 +91,6 @@ public final class IconPackManager {
         this.packageManager = stario.getPackageManager();
         this.launcherApps = (LauncherApps) stario.getSystemService(Context.LAUNCHER_APPS_SERVICE);
 
-        this.activeIconPack = null;
     }
 
     public static IconPackManager from(@NonNull ThemedActivity activity) {
@@ -115,32 +117,34 @@ public final class IconPackManager {
     }
 
     public void setActiveIconPack(IconPack pack) {
-        float cornerRadius = preferences.getFloat(AdaptiveIconView.CORNER_RADIUS_ENTRY,
-                AdaptiveIconView.DEFAULT_CORNER_RADIUS);
-        int pathAlgorithm = preferences.getInt(PathCornerTreatmentAlgorithm.PATH_ALGORITHM_ENTRY,
-                PathCornerTreatmentAlgorithm.DEFAULT_PATH_ALGORITHM_ENTRY);
+        setActiveIconPack(pack, Surface.DRAWER);
+    }
 
-        SharedPreferences.Editor editor = preferences.edit();
-
-        editor.clear()
-                .putString(ICON_PACK_ENTRY,
-                        pack != null ? pack.application.info.packageName : null);
-
-        if (cornerRadius != AdaptiveIconView.DEFAULT_CORNER_RADIUS) {
-            editor.putFloat(AdaptiveIconView.CORNER_RADIUS_ENTRY, cornerRadius);
-        }
-
-        if (pathAlgorithm != PathCornerTreatmentAlgorithm.DEFAULT_PATH_ALGORITHM_ENTRY) {
-            editor.putInt(PathCornerTreatmentAlgorithm.PATH_ALGORITHM_ENTRY, pathAlgorithm);
-        }
-
-        editor.apply();
-
-        activeIconPack = pack;
+    public void setActiveIconPack(IconPack pack, Surface surface) {
+        String packageName = pack != null ? pack.application.info.packageName :
+                surface == Surface.HOME ? BuildConfig.APPLICATION_ID : null;
+        preferences.edit()
+                .putString(getPreferenceKey(surface), packageName)
+                .apply();
 
         if (listener != null) {
             listener.onChange();
         }
+    }
+
+    @Nullable
+    public String getActivePackPackageName(Surface surface) {
+        String preferenceKey = getPreferenceKey(surface);
+        if (surface == Surface.HOME && !preferences.contains(preferenceKey)) {
+            return preferences.getString(ICON_PACK_ENTRY, null);
+        }
+
+        String packageName = preferences.getString(preferenceKey, null);
+        return BuildConfig.APPLICATION_ID.equals(packageName) ? null : packageName;
+    }
+
+    private String getPreferenceKey(Surface surface) {
+        return surface == Surface.HOME ? HOME_ICON_PACK_ENTRY : ICON_PACK_ENTRY;
     }
 
     public void setIconPackPreference(String packageName, IconPack pack, String drawableName) {
@@ -184,8 +188,21 @@ public final class IconPackManager {
     }
 
     void updateIcon(@NonNull String packageName) {
+        loadIcon(packageName, Surface.DRAWER).thenAccept(icon -> {
+            if (icon != null) {
+                UiUtils.post(() ->
+                        ProfileManager.getInstance().updateIcon(packageName, icon));
+            }
+        });
+    }
+
+    @NonNull
+    public CompletableFuture<Drawable> loadIcon(@NonNull String packageName,
+                                                @NonNull Surface surface) {
+        CompletableFuture<Drawable> future = new CompletableFuture<>();
+
         Utils.submitTask(() -> {
-            IconPack pack = activeIconPack;
+            IconPack pack = getPack(getActivePackPackageName(surface));
             String drawableName = null;
 
             if (preferences.contains(packageName)) {
@@ -197,11 +214,9 @@ public final class IconPackManager {
                     } else {
                         try {
                             JSONObject json = new JSONObject(packagePreference);
-
                             IconPack target = getPack((String) json.get(JSON_ICON_PACK));
                             if (target != null) {
                                 pack = target;
-
                                 if (json.has(JSON_ICON_DRAWABLE_NAME)) {
                                     drawableName = (String) json.get(JSON_ICON_DRAWABLE_NAME);
                                 }
@@ -214,23 +229,16 @@ public final class IconPackManager {
                 }
             }
 
-            if (pack != null) {
-                CompletableFuture<Drawable> future = pack.loadDrawable(packageName, drawableName);
-
-                future.thenAccept(icon -> {
-                    if (icon == null) {
-                        icon = ImageUtils.getIcon(launcherApps, packageName);
-                    }
-
-                    final Drawable drawable = icon;
-                    UiUtils.post(() ->
-                            ProfileManager.getInstance().updateIcon(packageName, drawable));
-                });
+            if (pack == null) {
+                future.complete(ImageUtils.getIcon(launcherApps, packageName));
             } else {
-                ProfileManager.getInstance().updateIcon(packageName,
-                        ImageUtils.getIcon(launcherApps, packageName));
+                pack.loadDrawable(packageName, drawableName).thenAccept(icon ->
+                        future.complete(icon != null ? icon :
+                                ImageUtils.getIcon(launcherApps, packageName)));
             }
         });
+
+        return future;
     }
 
     synchronized void remove(LauncherApplication application) {
@@ -250,10 +258,9 @@ public final class IconPackManager {
             IconPack iconPack = new IconPack(application);
             iconPacks.add(iconPack);
 
-            if (application.info.packageName
-                    .equals(preferences.getString(ICON_PACK_ENTRY, null))) {
-                activeIconPack = iconPack;
-
+            String packageName = application.info.packageName;
+            if (packageName.equals(getActivePackPackageName(Surface.DRAWER)) ||
+                    packageName.equals(getActivePackPackageName(Surface.HOME))) {
                 if (listener != null) {
                     listener.onChange();
                 }

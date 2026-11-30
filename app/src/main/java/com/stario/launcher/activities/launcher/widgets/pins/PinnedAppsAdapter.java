@@ -29,7 +29,9 @@ import com.stario.launcher.R;
 import com.stario.launcher.activities.launcher.widgets.pins.dialog.PinnedAppsGroupDialog;
 import com.stario.launcher.apps.Category;
 import com.stario.launcher.apps.CategoryManager;
+import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.apps.LauncherApplication;
+import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.preferences.Vibrations;
 import com.stario.launcher.sheet.drawer.RecyclerApplicationAdapter;
 import com.stario.launcher.themes.ThemedActivity;
@@ -43,6 +45,9 @@ class PinnedAppsAdapter extends RecyclerApplicationAdapter {
     private static final int GROUP_VIEW_TYPE = 2;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener sharedPreferenceChangeListener;
+    private final SharedPreferences iconPackPreferences;
+    private final SharedPreferences.OnSharedPreferenceChangeListener iconPackPreferenceListener;
+    private final IconPackManager iconPackManager;
     private final CategoryManager.CategoryListener categoryManagerChangeListener;
     private final PinnedAppsGroupDialog.TransitionListener transitionListener;
     private final Category.CategoryItemListener categoryChangeListener;
@@ -65,6 +70,14 @@ class PinnedAppsAdapter extends RecyclerApplicationAdapter {
 
         this.itemCount = 0;
         this.settings = settings;
+        this.iconPackPreferences = activity.getApplicationContext()
+                .getSharedPreferences(Entry.ICONS);
+        this.iconPackManager = IconPackManager.from(activity);
+        this.iconPackPreferenceListener = (sharedPreferences, key) -> {
+            if (IconPackManager.HOME_ICON_PACK_ENTRY.equals(key)) {
+                UiUtils.post(this::notifyDataSetChanged);
+            }
+        };
         this.sharedPreferenceChangeListener = (sharedPreferences, key) -> {
             if (!PinnedCategory.PINNED_CATEGORY.equals(key)) {
                 return;
@@ -204,6 +217,21 @@ class PinnedAppsAdapter extends RecyclerApplicationAdapter {
     public void onBind(@NonNull ApplicationViewHolder viewHolder, int index) {
         super.onBind(viewHolder, index);
 
+        if (!(viewHolder instanceof PinnedGroupViewHolder)) {
+            LauncherApplication application = getApplication(index);
+            if (application != LauncherApplication.FALLBACK_APP) {
+                iconPackManager.loadIcon(application.getInfo().packageName,
+                                IconPackManager.Surface.HOME)
+                        .thenAccept(icon -> UiUtils.post(() -> {
+                            int position = viewHolder.getBindingAdapterPosition();
+                            if (icon != null && position != RecyclerView.NO_POSITION &&
+                                    application.equals(getApplication(position))) {
+                                viewHolder.setIcon(icon);
+                            }
+                        }));
+            }
+        }
+
         if (viewHolder instanceof PinnedGroupViewHolder) {
             viewHolder.setIcon(null);
 
@@ -251,6 +279,7 @@ class PinnedAppsAdapter extends RecyclerApplicationAdapter {
         super.onAttachedToRecyclerView(recyclerView);
 
         settings.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+        iconPackPreferences.registerOnSharedPreferenceChangeListener(iconPackPreferenceListener);
         CategoryManager.getInstance().addOnCategoryUpdateListener(categoryManagerChangeListener);
 
         load();
@@ -261,6 +290,7 @@ class PinnedAppsAdapter extends RecyclerApplicationAdapter {
         super.onDetachedFromRecyclerView(recyclerView);
 
         settings.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+        iconPackPreferences.unregisterOnSharedPreferenceChangeListener(iconPackPreferenceListener);
         CategoryManager.getInstance().removeOnCategoryUpdateListener(categoryManagerChangeListener);
 
         if (category != null) {

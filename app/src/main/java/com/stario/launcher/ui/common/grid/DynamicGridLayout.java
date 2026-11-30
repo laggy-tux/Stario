@@ -60,6 +60,7 @@ public class DynamicGridLayout extends ViewGroup {
     private final GridTemplateManager templateManager;
     private final Map<View, Point> preAnimVisualPos;
     private final List<View> hintedViews;
+    private final boolean squareCells;
 
     private boolean isRearrangeable;
     private int cellWidth;
@@ -105,6 +106,8 @@ public class DynamicGridLayout extends ViewGroup {
                     0
             );
             warningMessage = array.getString(R.styleable.DynamicGridLayout_grid_no_space_warning);
+            squareCells = array.getBoolean(
+                    R.styleable.DynamicGridLayout_grid_square_cells, false);
 
             if (key == null || key.isEmpty()) {
                 throw new RuntimeException("'grid_preference_key' attribute is required");
@@ -479,7 +482,7 @@ public class DynamicGridLayout extends ViewGroup {
                 ? MIN_ROWS_LANDSCAPE : MIN_ROWS_PORTRAIT, availableHeight / minCellSizePx);
 
         while ((availableHeight / rowCount) > (minCellSizePx * 2)) rowCount++;
-        cellHeight = availableHeight / rowCount;
+        cellHeight = squareCells ? cellWidth : availableHeight / rowCount;
 
         if (colCount != lastMeasuredCols || rowCount != lastMeasuredRows) {
             lastMeasuredCols = colCount;
@@ -489,7 +492,8 @@ public class DynamicGridLayout extends ViewGroup {
         }
 
         int measuredWidth = colCount * cellWidth + horizontalPadding;
-        int measuredHeight = rowCount * cellHeight + verticalPadding;
+        int measuredHeight = squareCells
+                ? totalHeight : rowCount * cellHeight + verticalPadding;
 
         setMeasuredDimension(measuredWidth, measuredHeight);
 

@@ -72,8 +72,7 @@ public final class BatteryWidgetView extends LinearLayout {
         percentageText.setGravity(Gravity.CENTER);
         percentageText.setSingleLine(true);
         percentageText.setIncludeFontPadding(false);
-        percentageText.setTypeface(android.graphics.Typeface.create(
-                "sans-serif", android.graphics.Typeface.BOLD));
+        percentageText.setTypeface(WidgetFonts.googleSansDisplay(context));
         percentageText.setTextColor(MaterialColors.getColor(
                 percentageText, com.google.android.material.R.attr.colorOnSurface));
         percentageText.setTextSize(TypedValue.COMPLEX_UNIT_PX,

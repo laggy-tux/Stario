@@ -38,6 +38,9 @@
 
     <!-- Home -->
     <string name="home_no_space_warning">No space available on homescreen to add this item!</string>
+    <string name="good_morning">Good morning!</string>
+    <string name="good_afternoon">Good afternoon!</string>
+    <string name="good_evening">Good evening!</string>
 
     <!-- Home pop-up -->
     <string name="settings">Home Settings</string>
@@ -59,6 +62,9 @@
     <string name="low_spec">Low spec mode</string>
     <string name="low_spec_description">Enabled by default when battery saver is on.</string>
     <string name="icons">Icons</string>
+    <string name="icon_tray">Icon tray</string>
+    <string name="tray_icon_pack">Icon tray icon pack</string>
+    <string name="drawer_icon_pack">App drawer icon pack</string>
     <string name="system_launcher">Reassign system launcher</string>
     <string name="app_info">App info</string>
 
@@ -146,6 +152,10 @@
 
     <!-- Media -->
     <string name="unknown_artist">Unknown Artist</string>
+    <string name="home_widget_music_playing">PLAYING</string>
+    <string name="home_widget_music_paused">PAUSED</string>
+    <string name="home_widget_music_play_action">Play</string>
+    <string name="home_widget_music_pause_action">Pause</string>
 
     <!-- Categories -->
     <string name="categories">Categories</string>
