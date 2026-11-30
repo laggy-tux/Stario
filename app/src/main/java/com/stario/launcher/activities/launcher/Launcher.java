@@ -446,6 +446,7 @@ public class Launcher extends ThemedActivity {
     protected void onStart() {
         super.onStart();
 
+        homeWidgetHost.onStart();
         homeWatcher.startWatch();
     }
 
@@ -455,6 +456,7 @@ public class Launcher extends ThemedActivity {
 
         setRearrangeable(false);
         homeWatcher.stopWatch();
+        homeWidgetHost.onStop();
 
         if (showWhenLocked) {
             moveTaskToBack(true);

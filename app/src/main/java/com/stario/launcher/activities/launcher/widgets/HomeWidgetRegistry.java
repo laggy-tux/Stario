@@ -36,8 +36,7 @@ public class HomeWidgetRegistry {
             new EnumMap<>(HomeWidget.Type.class);
 
     public HomeWidgetRegistry() {
-        register(HomeWidget.Type.TIME, (context, widget) ->
-                createPlaceholder(context, "TIME", "Time widget"));
+        register(HomeWidget.Type.TIME, (context, widget) -> new TimeWidgetView(context));
         register(HomeWidget.Type.BATTERY, (context, widget) ->
                 createPlaceholder(context, "BAT", "Battery widget"));
         register(HomeWidget.Type.MUSIC, (context, widget) ->
@@ -61,6 +60,14 @@ public class HomeWidgetRegistry {
         }
 
         WidgetCard card = new WidgetCard(context);
+        if (widget.type == HomeWidget.Type.TIME) {
+            int horizontalPadding = context.getResources().getDimensionPixelSize(
+                    com.stario.launcher.R.dimen.home_widget_time_card_horizontal_padding);
+            int verticalPadding = context.getResources().getDimensionPixelSize(
+                    com.stario.launcher.R.dimen.home_widget_card_padding);
+            card.setContentPadding(horizontalPadding, verticalPadding,
+                    horizontalPadding, verticalPadding);
+        }
         card.setContent(content);
         return card;
     }

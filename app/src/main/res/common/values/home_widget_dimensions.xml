@@ -3,4 +3,16 @@
     <dimen name="home_widget_card_corner_radius">28dp</dimen>
     <dimen name="home_widget_card_padding">18dp</dimen>
     <dimen name="home_widget_card_min_height">112dp</dimen>
+    <dimen name="home_widget_time_min_text_size">14sp</dimen>
+    <dimen name="home_widget_time_max_text_size">56sp</dimen>
+    <dimen name="home_widget_time_text_size_step">1sp</dimen>
+    <dimen name="home_widget_time_chip_text_size">14dp</dimen>
+    <dimen name="home_widget_time_chip_min_height">32dp</dimen>
+    <dimen name="home_widget_time_chip_horizontal_padding">12dp</dimen>
+    <dimen name="home_widget_time_chip_vertical_padding">4dp</dimen>
+    <dimen name="home_widget_time_chip_corner_radius">50dp</dimen>
+    <dimen name="home_widget_time_chip_stroke_width">1dp</dimen>
+    <dimen name="home_widget_time_chip_top_margin">4dp</dimen>
+    <dimen name="home_widget_time_ampm_text_size">8dp</dimen>
+    <dimen name="home_widget_time_card_horizontal_padding">8dp</dimen>
 </resources>

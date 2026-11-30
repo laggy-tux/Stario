@@ -35,6 +35,7 @@ public class HomeWidgetHost {
     private final HomeWidgetStore store;
     private final HomeWidgetRegistry registry;
     private final List<DraggableGridItem> gridItems = new ArrayList<>();
+    private final List<TimeWidgetView> timeWidgets = new ArrayList<>();
 
     public HomeWidgetHost(@NonNull ThemedActivity activity) {
         this.activity = activity;
@@ -50,7 +51,11 @@ public class HomeWidgetHost {
         for (HomeWidget widget : store.load()) {
             DraggableGridItem item = new DraggableGridItem(activity);
             item.itemId = widget.id;
-            item.addView(registry.render(activity, widget), new ViewGroup.LayoutParams(
+            WidgetCard card = registry.render(activity, widget);
+            if (card.getChildAt(0) instanceof TimeWidgetView) {
+                timeWidgets.add((TimeWidgetView) card.getChildAt(0));
+            }
+            item.addView(card, new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -69,12 +74,26 @@ public class HomeWidgetHost {
         }
     }
 
+    public void onStart() {
+        for (TimeWidgetView timeWidget : timeWidgets) {
+            timeWidget.start();
+        }
+    }
+
+    public void onStop() {
+        for (TimeWidgetView timeWidget : timeWidgets) {
+            timeWidget.stop();
+        }
+    }
+
     public void detach(@NonNull DynamicGridLayout container) {
+        onStop();
         for (DraggableGridItem item : gridItems) {
             if (item.getParent() == container) {
                 container.removeItem(item);
             }
         }
         gridItems.clear();
+        timeWidgets.clear();
     }
 }
