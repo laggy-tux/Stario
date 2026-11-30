@@ -16,4 +16,8 @@
 
 ## Phase 1: Widget foundation
 
-Implementation and verification details will be added after this phase is completed.
+- Added `HomeWidget` with ID, type, span (`WidgetSize`), and grid position; `HomeWidgetStore` serializes the list to a dedicated `Entry.WIDGETS` sub-preference and seeds Time + Battery followed by Music.
+- Added `HomeWidgetRegistry` for type-to-renderer lookup and `WidgetCard` as a shared Material card using theme surface/on-surface roles, a 28dp radius, shared padding, and no elevation.
+- Added `HomeWidgetHost` to place the three placeholder renderers in the launcher's existing `DynamicGridLayout`. The existing `GridTemplateManager` remains the source of persisted, user-adjusted grid placement; list membership/defaults are held by `HomeWidgetStore`.
+- **Verification:** `:app:assembleDebug` succeeded. Deployed and relaunched on the Pixel 7 emulator; screenshot showed Time and Battery placeholders on one row and Music below. Re-deployment/relaunch retained the three cards.
+- **Unresolved for later phases:** The old stylized clock and Glance pill remain alongside the new placeholders. The cards are deliberately placeholders; real time/battery renderers and moving the media preview out of Glance are subsequent phases. The brief's description of music being nested in the Weather implementation is more specifically a shared Glance preview container, as noted above.

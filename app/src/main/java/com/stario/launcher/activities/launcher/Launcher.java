@@ -39,6 +39,7 @@ import androidx.core.math.MathUtils;
 import com.stario.launcher.R;
 import com.stario.launcher.activities.launcher.sheets.LauncherSheets;
 import com.stario.launcher.activities.launcher.widgets.ClockWidget;
+import com.stario.launcher.activities.launcher.widgets.HomeWidgetHost;
 import com.stario.launcher.activities.launcher.widgets.SearchWidget;
 import com.stario.launcher.activities.launcher.widgets.glance.Glance;
 import com.stario.launcher.activities.launcher.widgets.glance.GlanceDialogExtension;
@@ -75,6 +76,7 @@ public class Launcher extends ThemedActivity {
     private ClosingAnimationView main;
     private SearchWidget searchWidget;
     private ClockWidget clockWidget;
+    private HomeWidgetHost homeWidgetHost;
     private HomeWatcher homeWatcher;
     private boolean showWhenLocked;
     private View statusBarContrast;
@@ -200,6 +202,7 @@ public class Launcher extends ThemedActivity {
         attachGlance(container);
         attachSearch(container);
         attachClock(container);
+        attachHomeWidgets(container);
     }
 
     private void attachPinnedCategory(DynamicGridLayout container) {
@@ -219,6 +222,11 @@ public class Launcher extends ThemedActivity {
     private void attachSearch(DynamicGridLayout container) {
         searchWidget = new SearchWidget(this);
         searchWidget.attach(container);
+    }
+
+    private void attachHomeWidgets(DynamicGridLayout container) {
+        homeWidgetHost = new HomeWidgetHost(this);
+        homeWidgetHost.attach(container);
     }
 
     private void attachGlance(DynamicGridLayout container) {
@@ -377,6 +385,7 @@ public class Launcher extends ThemedActivity {
         pinnedCategory.detach();
         searchWidget.detach();
         clockWidget.detach();
+        homeWidgetHost.detach(container);
 
         super.onDestroy();
     }

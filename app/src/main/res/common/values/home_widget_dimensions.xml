@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="home_widget_card_corner_radius">28dp</dimen>
+    <dimen name="home_widget_card_padding">18dp</dimen>
+    <dimen name="home_widget_card_min_height">112dp</dimen>
+</resources>

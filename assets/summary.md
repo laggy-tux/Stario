@@ -11,4 +11,7 @@
 
 ## Phase 1: Widget foundation
 
-In progress.
+- Added a `HomeWidget` model, per-type renderer registry, shared theme-based `WidgetCard`, and a `HomeWidgetHost` integrated with the launcher's existing dynamic grid.
+- Seeded and persisted the Time + Battery row and the Music row in a dedicated SharedPreferences sub-store; grid positions continue to persist through `GridTemplateManager`.
+- Verified `:app:assembleDebug` and deployed/relaunched on the Pixel 7 emulator. The three placeholder cards rendered in the requested arrangement and remained after relaunch.
+- The legacy clock and Glance pill are still present; replacing their behavior and separating media from Glance remain in later phases. The music preview shares Glance's horizontal preview container rather than being coded inside Weather.
