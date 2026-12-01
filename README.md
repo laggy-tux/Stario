@@ -2,7 +2,7 @@
 
 <img src="docs/representative.png" alt="Stario representative">
 
-## Deprecation Notice
+## Maintainer Notice
 
 > [!WARNING]
 > I am just the guy who forked this project to build a version of my own. merging the best of both V1 and V2 and adding my own flavours.
