@@ -2,11 +2,6 @@
 
 <img src="docs/representative.png" alt="Stario representative">
 
-[![Build](https://img.shields.io/github/actions/workflow/status/albu-razvan/Stario/build.yml?label=Build)](https://github.com/albu-razvan/Stario/actions/workflows/build.yml)
-[<img src="https://shields.rbtlog.dev/simple/com.stario.launcher" alt="RB shield">](https://shields.rbtlog.dev/com.stario.launcher)
-[![Latest release](https://img.shields.io/github/downloads/albu-razvan/Stario/total?label=Download&logo=android&logoColor=white)](https://github.com/albu-razvan/Stario/releases/latest)
-[![Discord](https://img.shields.io/discord/1110537583726964820?label=Discord&logo=discord&logoColor=white)](https://discord.gg/WuVapMt9gY)
-
 ## Deprecation Notice
 
 > [!WARNING]
@@ -55,11 +50,6 @@ Stario Launcher. This version offers significant improvements in both performanc
 
 - **Page Sorting**  
   Easily reorder your home screen pages to suit your workflow.
-
-## Download
-
-- Get the latest release of Stario from the [GitHub Releases page](https://github.com/albu-razvan/Stario/releases/latest).
-- Find Stario at [IzzyOnDroid](https://apt.izzysoft.de/packages/com.stario.launcher).
 
 ## Compatibility
 
