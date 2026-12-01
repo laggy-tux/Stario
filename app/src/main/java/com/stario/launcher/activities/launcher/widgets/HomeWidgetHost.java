@@ -24,11 +24,9 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 
 import com.stario.launcher.Stario;
-import com.stario.launcher.activities.launcher.widgets.glance.extensions.media.Media;
 import com.stario.launcher.themes.ThemedActivity;
 import com.stario.launcher.ui.common.grid.DraggableGridItem;
 import com.stario.launcher.ui.common.grid.DynamicGridLayout;
-import com.stario.launcher.ui.utils.animation.Animation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,10 +42,6 @@ public class HomeWidgetHost {
     private final List<DraggableGridItem> clockGridItems = new ArrayList<>();
     private final SharedPreferences settingsPreferences;
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener;
-    private final Media media = new Media();
-    private final Media.WidgetListener mediaWidgetListener;
-    private DraggableGridItem musicGridItem;
-    private MusicWidgetView musicWidgetView;
     private boolean started;
 
     public HomeWidgetHost(@NonNull ThemedActivity activity) {
@@ -56,22 +50,9 @@ public class HomeWidgetHost {
         this.registry = new HomeWidgetRegistry();
         this.settingsPreferences = activity.getApplicationContext().getSettings();
         this.preferenceListener = (preferences, key) -> {
-            if (ClockWidget.CLOCK_WIDGET_KEY.equals(key) ||
-                    Media.PREFERENCE_ENTRY.equals(key)) {
+            if (ClockWidget.CLOCK_WIDGET_KEY.equals(key)) {
                 updatePreferenceVisibility();
             }
-        };
-        this.mediaWidgetListener = track -> {
-            if (musicWidgetView == null || musicGridItem == null) {
-                return;
-            }
-            if (!settingsPreferences.getBoolean(Media.PREFERENCE_ENTRY, false)) {
-                musicWidgetView.setTrack(null);
-                musicGridItem.setVisibility(View.GONE);
-                return;
-            }
-            musicWidgetView.setTrack(track);
-            animateMusicWidget(track != null);
         };
     }
 
@@ -95,10 +76,6 @@ public class HomeWidgetHost {
                 } else if (content instanceof BatteryWidgetView) {
                     batteryWidgets.add((BatteryWidgetView) content);
                     clockGridItems.add(item);
-                } else if (content instanceof MusicWidgetView) {
-                    musicWidgetView = (MusicWidgetView) content;
-                    musicWidgetView.setPlaybackAction(media::togglePlayback);
-                    item.setVisibility(View.GONE);
                 }
             }
             item.addView(renderedWidget, new ViewGroup.LayoutParams(
@@ -116,15 +93,9 @@ public class HomeWidgetHost {
             container.addItem(item, layoutData);
             if (item.getParent() == container) {
                 gridItems.add(item);
-                if (widget.type == HomeWidget.Type.MUSIC) {
-                    musicGridItem = item;
-                }
             }
         }
 
-        if (musicGridItem != null) {
-            media.addWidgetListener(mediaWidgetListener);
-        }
         settingsPreferences.registerOnSharedPreferenceChangeListener(preferenceListener);
         updatePreferenceVisibility();
     }
@@ -139,7 +110,6 @@ public class HomeWidgetHost {
 
     public void onStop() {
         started = false;
-        media.stopWidgetTracking();
         for (TimeWidgetView timeWidget : timeWidgets) {
             timeWidget.stop();
         }
@@ -170,23 +140,11 @@ public class HomeWidgetHost {
                 }
             }
         }
-
-        boolean mediaEnabled = settingsPreferences.getBoolean(Media.PREFERENCE_ENTRY, false);
-        if (musicGridItem != null) {
-            if (!mediaEnabled) {
-                musicWidgetView.setTrack(null);
-                musicGridItem.setVisibility(View.GONE);
-                media.stopWidgetTracking();
-            } else if (started) {
-                media.startWidgetTracking(activity);
-            }
-        }
     }
 
     public void detach(@NonNull DynamicGridLayout container) {
         onStop();
         settingsPreferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);
-        media.removeWidgetListener(mediaWidgetListener);
         for (DraggableGridItem item : gridItems) {
             if (item.getParent() == container) {
                 container.removeItem(item);
@@ -197,29 +155,5 @@ public class HomeWidgetHost {
         timeWidgets.clear();
         batteryWidgets.clear();
         clockGridItems.clear();
-        musicGridItem = null;
-        musicWidgetView = null;
-    }
-
-    private void animateMusicWidget(boolean visible) {
-        if (visible) {
-            musicGridItem.animate().cancel();
-            if (musicGridItem.getVisibility() != View.VISIBLE) {
-                musicGridItem.setVisibility(View.VISIBLE);
-                musicGridItem.setAlpha(0f);
-                musicGridItem.setScaleY(0.96f);
-            }
-            musicGridItem.animate().alpha(1f).scaleY(1f)
-                    .setDuration(Animation.SHORT.getDuration()).start();
-        } else if (musicGridItem.getVisibility() == View.VISIBLE) {
-            musicGridItem.animate().cancel();
-            musicGridItem.animate().alpha(0f).scaleY(0.96f)
-                    .setDuration(Animation.SHORT.getDuration())
-                    .withEndAction(() -> {
-                        if (musicWidgetView != null && !musicWidgetView.hasTrack()) {
-                            musicGridItem.setVisibility(View.GONE);
-                        }
-                    }).start();
-        }
     }
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_apps">I\'m looking for…</string>
+    <!-- Sampled from the screenshot's dark-teal theme; adapt to your theme. -->
+    <attr name="colorOnPrimary" format="color" />
+    <attr name="colorSecondary" format="color" />
+    <style name="Theme.SearchBarDemo" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#29312F</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#4FB8A0</item>
+    </style>
+</resources>

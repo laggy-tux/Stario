@@ -56,14 +56,26 @@ public class HomeWidgetStore {
 
         try {
             List<HomeWidget> widgets = Utils.getGsonInstance().fromJson(serialized, WIDGET_LIST_TYPE);
-            validate(widgets);
-            List<HomeWidget> result = new ArrayList<>(widgets);
+            if (widgets == null) {
+                throw new IllegalArgumentException("Home widget layout cannot be null.");
+            }
+
+            List<HomeWidget> result = new ArrayList<>();
+            boolean removedLegacyMusic = false;
+            for (HomeWidget widget : widgets) {
+                if (widget != null && widget.type == null && "home.music".equals(widget.id)) {
+                    removedLegacyMusic = true;
+                    continue;
+                }
+                result.add(widget);
+            }
+
+            validate(result);
             boolean hasGreeting = result.stream()
                     .anyMatch(widget -> widget.type == HomeWidget.Type.GREETING);
-            boolean needsLayoutMigration = !hasGreeting || result.stream().anyMatch(widget ->
+            boolean needsLayoutMigration = removedLegacyMusic || !hasGreeting || result.stream().anyMatch(widget ->
                     widget.type == HomeWidget.Type.TIME && widget.size != HomeWidget.Size.SQUARE ||
                             widget.type == HomeWidget.Type.BATTERY && widget.size != HomeWidget.Size.SQUARE ||
-                            widget.type == HomeWidget.Type.MUSIC && widget.size != HomeWidget.Size.WIDE ||
                             widget.type == HomeWidget.Type.GREETING && widget.size != HomeWidget.Size.HEADER);
             if (needsLayoutMigration) {
                 for (HomeWidget widget : result) {
@@ -75,10 +87,6 @@ public class HomeWidgetStore {
                         case BATTERY:
                             widget.size = HomeWidget.Size.SQUARE;
                             widget.position = new HomeWidget.Position(2, 1);
-                            break;
-                        case MUSIC:
-                            widget.size = HomeWidget.Size.WIDE;
-                            widget.position = new HomeWidget.Position(0, 3);
                             break;
                         case GREETING:
                             widget.size = HomeWidget.Size.HEADER;
@@ -128,8 +136,6 @@ public class HomeWidgetStore {
                 new HomeWidget.Position(0, 1)));
         widgets.add(new HomeWidget("home.battery", HomeWidget.Type.BATTERY, HomeWidget.Size.SQUARE,
                 new HomeWidget.Position(2, 1)));
-        widgets.add(new HomeWidget("home.music", HomeWidget.Type.MUSIC, HomeWidget.Size.WIDE,
-                new HomeWidget.Position(0, 3)));
         return widgets;
     }
 }

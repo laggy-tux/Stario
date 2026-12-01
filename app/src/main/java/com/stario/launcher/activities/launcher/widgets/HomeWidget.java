@@ -25,8 +25,7 @@ public class HomeWidget {
     public enum Type {
         GREETING,
         TIME,
-        BATTERY,
-        MUSIC
+        BATTERY
     }
 
     public String id;

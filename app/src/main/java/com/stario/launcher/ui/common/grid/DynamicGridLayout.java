@@ -666,11 +666,11 @@ public class DynamicGridLayout extends ViewGroup {
         preAnimVisualPos.clear();
     }
 
-    int getColumnCount() {
+    public int getColumnCount() {
         return colCount;
     }
 
-    int getRowCount() {
+    public int getRowCount() {
         return rowCount;
     }
 

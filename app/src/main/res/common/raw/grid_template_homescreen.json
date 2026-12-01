@@ -6,22 +6,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 3,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 3,
-        "row": 2,
+        "row": 0,
         "colSpan": 2,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 2,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -40,22 +33,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 2,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 2,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -74,22 +60,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 2,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 2,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -108,22 +87,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 2,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 2,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -142,22 +114,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 4,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 4,
-        "row": 2,
+        "row": 0,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 3,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -176,22 +141,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 4,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 3,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -210,22 +168,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 4,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 3,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -244,22 +195,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 4,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 3,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -278,22 +222,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 4,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 3,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -312,22 +249,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 4,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 3,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -346,22 +276,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 2,
-        "colSpan": 4,
+        "row": 1,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 4,
-        "row": 2,
+        "row": 0,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -380,22 +303,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 3,
-        "colSpan": 4,
+        "row": 2,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -414,22 +330,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
-        "colSpan": 4,
+        "row": 3,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -448,22 +357,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -482,22 +384,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -516,22 +411,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -550,22 +438,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -584,22 +465,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 5,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 4,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -618,22 +492,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 2,
-        "colSpan": 4,
+        "row": 1,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 4,
-        "row": 2,
+        "row": 0,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -652,22 +519,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 3,
-        "colSpan": 4,
+        "row": 2,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -686,22 +546,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
-        "colSpan": 4,
+        "row": 3,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -720,22 +573,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -754,22 +600,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -788,22 +627,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -822,22 +654,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -856,22 +681,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -890,22 +708,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -924,22 +735,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 6,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 5,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -958,15 +762,8 @@
       {
         "id": "CategoryGlance",
         "col": 3,
-        "row": 2,
+        "row": 0,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -979,8 +776,8 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 2,
-        "colSpan": 3,
+        "row": 1,
+        "colSpan": 7,
         "rowSpan": 1
       }
     ]
@@ -992,22 +789,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 3,
-        "colSpan": 4,
+        "row": 2,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1026,22 +816,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
-        "colSpan": 4,
+        "row": 3,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1060,22 +843,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1094,22 +870,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1128,22 +897,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1162,22 +924,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1196,22 +951,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1230,22 +978,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1264,22 +1005,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1298,22 +1032,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1332,22 +1059,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 7,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 6,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1366,22 +1086,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 3,
-        "colSpan": 4,
+        "row": 2,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 2,
+        "row": 1,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 2,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1400,22 +1113,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
-        "colSpan": 4,
+        "row": 3,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1434,22 +1140,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1468,22 +1167,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1502,22 +1194,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1536,22 +1221,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1570,22 +1248,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1604,22 +1275,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1638,22 +1302,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1672,22 +1329,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1706,22 +1356,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1740,22 +1383,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1774,22 +1410,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 8,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 7,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1808,22 +1437,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
-        "colSpan": 4,
+        "row": 3,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1842,22 +1464,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1876,22 +1491,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1910,22 +1518,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1944,22 +1545,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -1978,22 +1572,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2012,22 +1599,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2046,22 +1626,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2080,22 +1653,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2114,22 +1680,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2148,22 +1707,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2182,22 +1734,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 9,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 8,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2216,22 +1761,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 4,
-        "colSpan": 4,
+        "row": 3,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 3,
+        "row": 2,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 3,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2250,22 +1788,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2284,22 +1815,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2318,22 +1842,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2352,22 +1869,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2386,22 +1896,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2420,22 +1923,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2454,22 +1950,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2488,22 +1977,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2522,22 +2004,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2556,22 +2031,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2590,22 +2058,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 10,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 9,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2624,22 +2085,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2658,22 +2112,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2692,22 +2139,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2726,22 +2166,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2760,22 +2193,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2794,22 +2220,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2828,22 +2247,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2862,22 +2274,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2896,22 +2301,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2930,22 +2328,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2964,22 +2355,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 11,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 10,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -2998,22 +2382,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 5,
-        "colSpan": 4,
+        "row": 4,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 4,
+        "row": 3,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 4,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3032,22 +2409,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3066,22 +2436,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3100,22 +2463,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3134,22 +2490,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3168,22 +2517,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3202,22 +2544,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3236,22 +2571,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3270,22 +2598,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3304,22 +2625,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3338,22 +2652,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 12,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 11,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3372,22 +2679,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3406,22 +2706,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3440,22 +2733,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3474,22 +2760,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3508,22 +2787,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3542,22 +2814,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3576,22 +2841,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3610,22 +2868,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3644,22 +2895,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3678,22 +2922,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 13,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 12,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3712,22 +2949,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 6,
-        "colSpan": 4,
+        "row": 5,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 5,
+        "row": 4,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 5,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3746,22 +2976,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3780,22 +3003,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3814,22 +3030,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3848,22 +3057,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3882,22 +3084,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3916,22 +3111,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3950,22 +3138,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -3984,22 +3165,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4018,22 +3192,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 14,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 13,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4052,22 +3219,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4086,22 +3246,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4120,22 +3273,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4154,22 +3300,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4188,22 +3327,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4222,22 +3354,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4256,22 +3381,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4290,22 +3408,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4324,22 +3435,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 15,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 14,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4358,22 +3462,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 7,
-        "colSpan": 4,
+        "row": 6,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 6,
+        "row": 5,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 6,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4392,22 +3489,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 8,
-        "colSpan": 4,
+        "row": 7,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 7,
+        "row": 6,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 7,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4426,22 +3516,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 9,
-        "colSpan": 4,
+        "row": 8,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 8,
+        "row": 7,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 8,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4460,22 +3543,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 10,
-        "colSpan": 4,
+        "row": 9,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 9,
+        "row": 8,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 9,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4494,22 +3570,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 11,
-        "colSpan": 4,
+        "row": 10,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 10,
+        "row": 9,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 10,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4528,22 +3597,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 12,
-        "colSpan": 4,
+        "row": 11,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 11,
+        "row": 10,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 11,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4562,22 +3624,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 13,
-        "colSpan": 4,
+        "row": 12,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 12,
+        "row": 11,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 12,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4596,22 +3651,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 14,
-        "colSpan": 4,
+        "row": 13,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 13,
+        "row": 12,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 13,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {
@@ -4630,22 +3678,15 @@
       {
         "id": "GridGlance",
         "col": 0,
-        "row": 15,
-        "colSpan": 4,
+        "row": 14,
+        "colSpan": 16,
         "rowSpan": 1
       },
       {
         "id": "CategoryGlance",
         "col": 0,
-        "row": 14,
+        "row": 13,
         "colSpan": 3,
-        "rowSpan": 1
-      },
-      {
-        "id": "SearchWidget",
-        "col": 15,
-        "row": 14,
-        "colSpan": 1,
         "rowSpan": 1
       },
       {

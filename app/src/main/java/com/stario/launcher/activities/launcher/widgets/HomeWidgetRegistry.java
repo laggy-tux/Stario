@@ -34,7 +34,6 @@ public class HomeWidgetRegistry {
         register(HomeWidget.Type.GREETING, (context, widget) -> new GreetingWidgetView(context));
         register(HomeWidget.Type.TIME, (context, widget) -> new TimeWidgetView(context));
         register(HomeWidget.Type.BATTERY, (context, widget) -> new BatteryWidgetView(context));
-        register(HomeWidget.Type.MUSIC, (context, widget) -> new MusicWidgetView(context));
     }
 
     public void register(@NonNull HomeWidget.Type type, @NonNull Renderer renderer) {
@@ -66,13 +65,9 @@ public class HomeWidgetRegistry {
             card.setContentPadding(horizontalPadding, verticalPadding,
                     horizontalPadding, verticalPadding);
         }
-        if (widget.type == HomeWidget.Type.MUSIC) {
-            card.setContentPadding(0, 0, 0, 0);
-        }
         card.setContent(content);
         return card;
     }
-
 
     public interface Renderer {
         View render(Context context, HomeWidget widget);

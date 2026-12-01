@@ -17,11 +17,21 @@
 
 package com.stario.launcher.activities.launcher.widgets;
 
+import android.app.WallpaperColors;
+import android.app.WallpaperManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -29,9 +39,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
-
-import com.google.android.material.color.MaterialColors;
+import androidx.annotation.Nullable;
+import androidx.core.content.res.ResourcesCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import com.stario.launcher.R;
@@ -46,6 +58,9 @@ import java.util.Date;
 import java.util.Locale;
 
 public final class GreetingWidgetView extends LinearLayout {
+    private static final int DARK_SHADOW_ALPHA = 140;
+    private static final int LIGHT_SHADOW_ALPHA = 110;
+
     private final TextView greetingText;
     private final TextView dateText;
     private final LinearLayout weatherContainer;
@@ -53,8 +68,22 @@ public final class GreetingWidgetView extends LinearLayout {
     private final TextView weatherText;
     private final SharedPreferences weatherPreferences;
     private final SharedPreferences.OnSharedPreferenceChangeListener weatherPreferenceListener;
+    private final WallpaperManager wallpaperManager;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final float maxGreetingTextSizePx;
+    private final float minGreetingTextSizePx;
+    private final float shadowRadius;
+    private final float shadowOffset;
     private boolean hasForecast;
     private boolean forecastReceiverRegistered;
+    private boolean wallpaperListenerRegistered;
+
+    private final WallpaperManager.OnColorsChangedListener wallpaperColorsListener =
+            (colors, which) -> {
+                if ((which & WallpaperManager.FLAG_SYSTEM) != 0) {
+                    applyWallpaperTextColor(resolveWallpaperTextColor(colors));
+                }
+            };
 
     private final BroadcastReceiver forecastReceiver = new BroadcastReceiver() {
         @Override
@@ -73,8 +102,18 @@ public final class GreetingWidgetView extends LinearLayout {
         super(context);
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER);
+        setClipChildren(false);
+        setClipToPadding(false);
         setMinimumHeight(getResources().getDimensionPixelSize(
                 R.dimen.home_widget_greeting_min_height));
+
+        wallpaperManager = WallpaperManager.getInstance(context);
+        maxGreetingTextSizePx = getResources().getDimension(
+                R.dimen.home_widget_greeting_title_text_size);
+        minGreetingTextSizePx = getResources().getDimension(
+                R.dimen.home_widget_greeting_min_text_size);
+        shadowRadius = getResources().getDimension(R.dimen.home_widget_greeting_shadow_radius);
+        shadowOffset = getResources().getDimension(R.dimen.home_widget_greeting_shadow_offset);
 
         weatherPreferences = ((Stario) context.getApplicationContext())
                 .getSharedPreferences(Entry.WEATHER);
@@ -84,31 +123,34 @@ public final class GreetingWidgetView extends LinearLayout {
             }
         };
 
+        Typeface titleTypeface = ResourcesCompat.getFont(context, R.font.dm_sans_black);
+        Typeface subtitleBase = ResourcesCompat.getFont(context, R.font.dm_sans_medium);
+        Typeface subtitleItalic = Typeface.create(
+                subtitleBase != null ? subtitleBase : Typeface.DEFAULT, Typeface.ITALIC);
+
         greetingText = new TextView(context);
         greetingText.setGravity(Gravity.CENTER);
-        greetingText.setSingleLine(true);
+        greetingText.setMaxLines(1);
+        greetingText.setEllipsize(TextUtils.TruncateAt.END);
         greetingText.setIncludeFontPadding(false);
-        greetingText.setTypeface(WidgetFonts.googleSans(context, 700));
+        greetingText.setTypeface(titleTypeface != null
+                ? titleTypeface : WidgetFonts.googleSans(context, 700));
         greetingText.setLetterSpacing(-0.04f);
-        greetingText.setTextColor(MaterialColors.getColor(
-                greetingText, com.google.android.material.R.attr.colorOnSurface));
-        greetingText.setShadowLayer(
-                getResources().getDimension(R.dimen.home_widget_greeting_shadow_radius),
-                0f,
-                getResources().getDimension(R.dimen.home_widget_greeting_shadow_offset),
-                MaterialColors.getColor(
-                        greetingText, com.google.android.material.R.attr.colorSurface));
-        greetingText.setAutoSizeTextTypeUniformWithConfiguration(
-                getResources().getDimensionPixelSize(R.dimen.home_widget_greeting_min_text_size),
-                getResources().getDimensionPixelSize(R.dimen.home_widget_greeting_title_text_size),
-                1,
-                TypedValue.COMPLEX_UNIT_PX);
+        greetingText.setTextSize(TypedValue.COMPLEX_UNIT_PX, maxGreetingTextSizePx);
+        greetingText.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                                oldLeft, oldTop, oldRight, oldBottom) -> {
+            if ((right - left) != (oldRight - oldLeft)) {
+                fitGreetingTextSize(right - left);
+            }
+        });
         addView(greetingText, new LayoutParams(
                 LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         LinearLayout dateWeatherRow = new LinearLayout(context);
         dateWeatherRow.setOrientation(LinearLayout.HORIZONTAL);
         dateWeatherRow.setGravity(Gravity.CENTER);
+        dateWeatherRow.setClipChildren(false);
+        dateWeatherRow.setClipToPadding(false);
         LayoutParams dateWeatherLayout = new LayoutParams(
                 LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         dateWeatherLayout.topMargin = getResources().getDimensionPixelSize(
@@ -121,20 +163,18 @@ public final class GreetingWidgetView extends LinearLayout {
         dateText.setIncludeFontPadding(false);
         dateText.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.home_widget_greeting_date_text_size));
-        dateText.setTypeface(WidgetFonts.googleSans(context, 500));
-        dateText.setTextColor(MaterialColors.getColor(
-                dateText, com.google.android.material.R.attr.colorOnSurfaceVariant));
+        dateText.setTypeface(subtitleItalic);
         dateWeatherRow.addView(dateText, new LayoutParams(
                 LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
         weatherContainer = new LinearLayout(context);
         weatherContainer.setOrientation(LinearLayout.HORIZONTAL);
-        weatherContainer.setGravity(Gravity.CENTER);
+        weatherContainer.setGravity(Gravity.CENTER_VERTICAL);
         weatherContainer.setVisibility(GONE);
         LayoutParams weatherLayout = new LayoutParams(
                 LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         weatherLayout.leftMargin = getResources().getDimensionPixelSize(
-                R.dimen.home_widget_greeting_date_top_margin);
+                R.dimen.home_widget_greeting_weather_top_margin);
         dateWeatherRow.addView(weatherContainer, weatherLayout);
 
         weatherText = new TextView(context);
@@ -142,9 +182,7 @@ public final class GreetingWidgetView extends LinearLayout {
         weatherText.setIncludeFontPadding(false);
         weatherText.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.home_widget_greeting_date_text_size));
-        weatherText.setTypeface(WidgetFonts.googleSans(context, 400));
-        weatherText.setTextColor(MaterialColors.getColor(
-                weatherText, com.google.android.material.R.attr.colorOnSurfaceVariant));
+        weatherText.setTypeface(subtitleItalic);
         weatherContainer.addView(weatherText, new LayoutParams(
                 LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
@@ -154,7 +192,7 @@ public final class GreetingWidgetView extends LinearLayout {
                 R.dimen.home_widget_greeting_weather_icon_size);
         LayoutParams weatherIconLayout = new LayoutParams(weatherIconSize, weatherIconSize);
         weatherIconLayout.leftMargin = getResources().getDimensionPixelSize(
-                R.dimen.home_widget_greeting_date_top_margin);
+                R.dimen.home_widget_greeting_weather_top_margin);
         weatherContainer.addView(weatherIcon, weatherIconLayout);
 
         String cachedIcon = weatherPreferences.getString(Weather.FORECAST_ICON_CACHE_KEY, null);
@@ -188,8 +226,10 @@ public final class GreetingWidgetView extends LinearLayout {
         }
 
         greetingText.setText(greeting);
+        fitGreetingTextSize(greetingText.getWidth());
         dateText.setText(date);
         setContentDescription(greeting + ", " + date);
+        updateWallpaperTextColor();
         updateWeatherVisibility();
     }
 
@@ -200,6 +240,11 @@ public final class GreetingWidgetView extends LinearLayout {
         LocalBroadcastManager.getInstance(getContext()).registerReceiver(forecastReceiver,
                 new IntentFilter(Weather.ACTION_FORECAST_UPDATED));
         forecastReceiverRegistered = true;
+        if (wallpaperManager != null && !wallpaperListenerRegistered) {
+            wallpaperManager.addOnColorsChangedListener(wallpaperColorsListener, mainHandler);
+            wallpaperListenerRegistered = true;
+        }
+        updateWallpaperTextColor();
         updateWeatherVisibility();
     }
 
@@ -210,7 +255,69 @@ public final class GreetingWidgetView extends LinearLayout {
             LocalBroadcastManager.getInstance(getContext()).unregisterReceiver(forecastReceiver);
             forecastReceiverRegistered = false;
         }
+        if (wallpaperManager != null && wallpaperListenerRegistered) {
+            wallpaperManager.removeOnColorsChangedListener(wallpaperColorsListener);
+            wallpaperListenerRegistered = false;
+        }
         super.onDetachedFromWindow();
+    }
+
+    private void fitGreetingTextSize(int viewWidth) {
+        int availableWidth = viewWidth - greetingText.getPaddingLeft() - greetingText.getPaddingRight();
+        CharSequence text = greetingText.getText();
+        if (availableWidth <= 0 || text == null || text.length() == 0) {
+            return;
+        }
+
+        TextPaint paint = new TextPaint(greetingText.getPaint());
+        float size = maxGreetingTextSizePx;
+        paint.setTextSize(size);
+        float measured = paint.measureText(text, 0, text.length());
+        if (measured > availableWidth) {
+            size = Math.max(minGreetingTextSizePx, size * (availableWidth / measured));
+        }
+
+        if (Math.abs(greetingText.getTextSize() - size) > 0.5f) {
+            greetingText.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
+        }
+    }
+
+    private void updateWallpaperTextColor() {
+        WallpaperColors colors = wallpaperManager != null
+                ? wallpaperManager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM) : null;
+        android.util.Log.d("GreetingWallpaper", "colors=" + colors);
+        applyWallpaperTextColor(resolveWallpaperTextColor(colors));
+    }
+
+    @ColorInt
+    private int resolveWallpaperTextColor(@Nullable WallpaperColors colors) {
+        if (colors != null) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                boolean supportsDarkText = (colors.getColorHints()
+                        & WallpaperColors.HINT_SUPPORTS_DARK_TEXT) != 0;
+                return supportsDarkText ? Color.BLACK : Color.WHITE;
+            }
+            return ColorUtils.calculateLuminance(colors.getPrimaryColor().toArgb()) > 0.5
+                    ? Color.BLACK : Color.WHITE;
+        }
+        int nightMask = getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return nightMask == Configuration.UI_MODE_NIGHT_NO ? Color.BLACK : Color.WHITE;
+    }
+
+    private void applyWallpaperTextColor(@ColorInt int textColor) {
+        int shadowColor = textColor == Color.BLACK
+                ? Color.argb(LIGHT_SHADOW_ALPHA, 255, 255, 255)
+                : Color.argb(DARK_SHADOW_ALPHA, 0, 0, 0);
+
+        greetingText.setTextColor(textColor);
+        greetingText.setShadowLayer(shadowRadius, 0f, shadowOffset, shadowColor);
+
+        dateText.setTextColor(textColor);
+        dateText.setShadowLayer(shadowRadius, 0f, shadowOffset, shadowColor);
+
+        weatherText.setTextColor(textColor);
+        weatherText.setShadowLayer(shadowRadius, 0f, shadowOffset, shadowColor);
     }
 
     private String getOrdinalSuffix(int day) {
@@ -236,7 +343,7 @@ public final class GreetingWidgetView extends LinearLayout {
         String unit = imperial ? "°F" : "°C";
         Locale locale = getResources().getConfiguration().getLocales().get(0);
         String summary = getResources().getString(Weather.getSummary(iconCode));
-        String formattedTemperature = String.format(locale, "· %d%s",
+        String formattedTemperature = String.format(locale, "• %d%s",
                 Math.round(temperature), unit);
         weatherText.setText(formattedTemperature);
         weatherText.setContentDescription(String.format(locale, "%d%s, %s",

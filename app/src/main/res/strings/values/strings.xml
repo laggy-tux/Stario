@@ -29,6 +29,7 @@
     <string name="restart">Restart</string>
     <string name="drawer">Drawer</string>
     <string name="search">Search</string>
+    <string name="search_apps">I\'m looking for…</string>
     <string name="miscellaneous">Miscellaneous</string>
     <string name="apps">Applications</string>
     <string name="personal">Personal</string>
@@ -152,10 +153,6 @@
 
     <!-- Media -->
     <string name="unknown_artist">Unknown Artist</string>
-    <string name="home_widget_music_playing">PLAYING</string>
-    <string name="home_widget_music_paused">PAUSED</string>
-    <string name="home_widget_music_play_action">Play</string>
-    <string name="home_widget_music_pause_action">Pause</string>
 
     <!-- Categories -->
     <string name="categories">Categories</string>

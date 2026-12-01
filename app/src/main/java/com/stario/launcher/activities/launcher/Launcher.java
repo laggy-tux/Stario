@@ -39,6 +39,7 @@ import androidx.core.math.MathUtils;
 import com.stario.launcher.R;
 import com.stario.launcher.activities.launcher.sheets.LauncherSheets;
 import com.stario.launcher.activities.launcher.widgets.HomeWidgetHost;
+import com.stario.launcher.activities.launcher.widgets.MusicWidget;
 import com.stario.launcher.activities.launcher.widgets.SearchWidget;
 import com.stario.launcher.activities.launcher.widgets.pins.PinnedCategory;
 import com.stario.launcher.activities.settings.Settings;
@@ -70,6 +71,7 @@ public class Launcher extends ThemedActivity {
     private ClosingAnimationView main;
     private SearchWidget searchWidget;
     private HomeWidgetHost homeWidgetHost;
+    private MusicWidget musicWidget;
     private HomeWatcher homeWatcher;
     private boolean showWhenLocked;
     private View statusBarContrast;
@@ -161,6 +163,15 @@ public class Launcher extends ThemedActivity {
         Measurements.addNavListener(value -> {
             navBarContrast.getLayoutParams().height = (int) (value * 1.5f);
             navBarContrast.requestLayout();
+
+            View searchWidgetContainer = findViewById(R.id.search_widget_container);
+            if (searchWidgetContainer != null &&
+                    searchWidgetContainer.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+                android.view.ViewGroup.MarginLayoutParams lp =
+                        (android.view.ViewGroup.MarginLayoutParams) searchWidgetContainer.getLayoutParams();
+                lp.bottomMargin = value + Measurements.dpToPx(12);
+                searchWidgetContainer.setLayoutParams(lp);
+            }
         });
 
         Measurements.addStatusBarListener(value -> {
@@ -191,8 +202,9 @@ public class Launcher extends ThemedActivity {
 
         LauncherSheets.attach(this, this::animateSheet);
         attachPinnedCategory(container);
-        attachSearch(container);
+        attachSearch();
         attachHomeWidgets(container);
+        attachMusic(container);
     }
 
     private void attachPinnedCategory(DynamicGridLayout container) {
@@ -204,14 +216,20 @@ public class Launcher extends ThemedActivity {
         );
     }
 
-    private void attachSearch(DynamicGridLayout container) {
+    private void attachSearch() {
+        View searchContainer = findViewById(R.id.search_widget_container);
         searchWidget = new SearchWidget(this);
-        searchWidget.attach(container);
+        searchWidget.attach(searchContainer);
     }
 
     private void attachHomeWidgets(DynamicGridLayout container) {
         homeWidgetHost = new HomeWidgetHost(this);
         homeWidgetHost.attach(container);
+    }
+
+    private void attachMusic(DynamicGridLayout container) {
+        musicWidget = new MusicWidget(this);
+        musicWidget.attach(container);
     }
 
     public void displayLauncherOptions(Launcher activity, SheetsFocusController controller) {
@@ -356,6 +374,7 @@ public class Launcher extends ThemedActivity {
         pinnedCategory.detach();
         searchWidget.detach();
         homeWidgetHost.detach(container);
+        musicWidget.detach();
 
         super.onDestroy();
     }
