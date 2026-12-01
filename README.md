@@ -10,15 +10,11 @@
 ## Deprecation Notice
 
 > [!WARNING]
-> Stario began as a personal project inspired by Android’s flexibility and openness.
+> I am just the guy who forked this project to build a version of my own. merging the best of both V1 and V2 and adding my own flavours.
 >
-> Unfortunately, the Android ecosystem has changed significantly in recent years. New platform restrictions, OEM limitations, tighter system integrations, and evolving Play ecosystem policies have made it increasingly difficult for independent developers to provide fully integrated experience across devices.
+> I will try my best to maintain it, but this is more of a personal project tailored specifically for my needs, although it remains usable for the great lot as well. 
 >
-> The September 2026 changes (read more at [Keep Android Open](https://keepandroidopen.org/)) are, to me, a clear signal of the direction Android is heading. While these changes may not impact Stario directly, they’ve collectively removed much of the motivation I had to continue pushing the project forward.
->
-> The project will remain open source for anyone interested in continuing development, or preserving the spirit of Android customization that inspired projects like this one in the first place.
->
-> Thank you to everyone who contributed, tested builds, submitted issues, translated the app, or used Stario over the years.
+> Credits go towards the original creator of the project @albu-razvan
 
 ## Overview
 
@@ -115,25 +111,4 @@ git checkout v2.9
   -p key_password
 ```
 
-## Reproducible Builds
 
-Check for RBs with the locally built unsigned APK and [apksigcopier](https://github.com/obfusk/apksigcopier). 
-
-Firstly, copy the signature from the signed APK onto your built unsigned APK:
-
-```bash
-apksigcopier copy signed-from-source.apk unsigned-built-locally.apk out.apk
-```
-
-Then compare the two APKs:
-
-```bash
-apksigcopier compare stario-from-source.apk stario-built-locally.apk
-```
-
-> NOTE: `apksigcopier compare` requires [apksigner](https://developer.android.com/tools/apksigner).
-
-## Join the Community
-
-Got questions or want to connect with other users and contributors? Join
-the [Stario Discord Server](https://discord.gg/WuVapMt9gY).
