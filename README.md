@@ -2,36 +2,21 @@
 
 <img src="docs/representative.png" alt="Stario representative">
 
-[![Build](https://img.shields.io/github/actions/workflow/status/albu-razvan/Stario/build.yml?label=Build)](https://github.com/albu-razvan/Stario/actions/workflows/build.yml)
-[<img src="https://shields.rbtlog.dev/simple/com.stario.launcher" alt="RB shield">](https://shields.rbtlog.dev/com.stario.launcher)
-[![Latest release](https://img.shields.io/github/downloads/albu-razvan/Stario/total?label=Download&logo=android&logoColor=white)](https://github.com/albu-razvan/Stario/releases/latest)
-[![Discord](https://img.shields.io/discord/1110537583726964820?label=Discord&logo=discord&logoColor=white)](https://discord.gg/WuVapMt9gY)
-
-## Deprecation Notice
+## Maintainer Notice
 
 > [!WARNING]
-> Stario began as a personal project inspired by Android’s flexibility and openness.
+> I am just the guy who forked this project to build a version of my own. merging the best of both V1 and V2 and adding my own flavours.
 >
-> Unfortunately, the Android ecosystem has changed significantly in recent years. New platform restrictions, OEM limitations, tighter system integrations, and evolving Play ecosystem policies have made it increasingly difficult for independent developers to provide fully integrated experience across devices.
+> I will try my best to maintain it, but this is more of a personal project tailored specifically for my needs, although it remains usable for the great lot as well. 
 >
-> The September 2026 changes (read more at [Keep Android Open](https://keepandroidopen.org/)) are, to me, a clear signal of the direction Android is heading. While these changes may not impact Stario directly, they’ve collectively removed much of the motivation I had to continue pushing the project forward.
->
-> The project will remain open source for anyone interested in continuing development, or preserving the spirit of Android customization that inspired projects like this one in the first place.
->
-> Thank you to everyone who contributed, tested builds, submitted issues, translated the app, or used Stario over the years.
+> Credits go towards the original creator of the project @albu-razvan
 
 ## Overview
 
 Inspired by the minimalist phone concept, Stario aims to keep functionality and productivity at
 their peak in a simple and elegant format.
 
-This repository contains the complete codebase for Stario, a full rewrite of the previous
-Stario Launcher. This version offers significant improvements in both performance and usability.
-
-> **Note:** This repository replaces all previous Play Store versions of the app. If you’d like to 
-> use an older release, you can download it from the [archive ↗](./archive/Stario-v1.41.apk). Please 
-> note that **Stario v1.X is no longer supported**, and no further updates or maintenance will be 
-> provided.
+This repository contains the modified codebase of the existing (yet archived) stario V2 codebase. 
 
 ## Features
 
@@ -59,11 +44,6 @@ Stario Launcher. This version offers significant improvements in both performanc
 
 - **Page Sorting**  
   Easily reorder your home screen pages to suit your workflow.
-
-## Download
-
-- Get the latest release of Stario from the [GitHub Releases page](https://github.com/albu-razvan/Stario/releases/latest).
-- Find Stario at [IzzyOnDroid](https://apt.izzysoft.de/packages/com.stario.launcher).
 
 ## Compatibility
 
@@ -115,25 +95,4 @@ git checkout v2.9
   -p key_password
 ```
 
-## Reproducible Builds
 
-Check for RBs with the locally built unsigned APK and [apksigcopier](https://github.com/obfusk/apksigcopier). 
-
-Firstly, copy the signature from the signed APK onto your built unsigned APK:
-
-```bash
-apksigcopier copy signed-from-source.apk unsigned-built-locally.apk out.apk
-```
-
-Then compare the two APKs:
-
-```bash
-apksigcopier compare stario-from-source.apk stario-built-locally.apk
-```
-
-> NOTE: `apksigcopier compare` requires [apksigner](https://developer.android.com/tools/apksigner).
-
-## Join the Community
-
-Got questions or want to connect with other users and contributors? Join
-the [Stario Discord Server](https://discord.gg/WuVapMt9gY).
