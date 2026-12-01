@@ -16,13 +16,7 @@
 Inspired by the minimalist phone concept, Stario aims to keep functionality and productivity at
 their peak in a simple and elegant format.
 
-This repository contains the complete codebase for Stario, a full rewrite of the previous
-Stario Launcher. This version offers significant improvements in both performance and usability.
-
-> **Note:** This repository replaces all previous Play Store versions of the app. If you’d like to 
-> use an older release, you can download it from the [archive ↗](./archive/Stario-v1.41.apk). Please 
-> note that **Stario v1.X is no longer supported**, and no further updates or maintenance will be 
-> provided.
+This repository contains the modified codebase of the existing (yet archived) stario V2 codebase. 
 
 ## Features
 
