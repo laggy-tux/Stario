@@ -63,8 +63,6 @@
     <string name="low_spec">Low spec mode</string>
     <string name="low_spec_description">Enabled by default when battery saver is on.</string>
     <string name="icons">Icons</string>
-    <string name="icon_tray">Icon tray</string>
-    <string name="tray_icon_pack">Icon tray icon pack</string>
     <string name="drawer_icon_pack">App drawer icon pack</string>
     <string name="system_launcher">Reassign system launcher</string>
     <string name="app_info">App info</string>

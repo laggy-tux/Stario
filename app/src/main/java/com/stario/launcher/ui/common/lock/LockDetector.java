@@ -61,11 +61,23 @@ public class LockDetector extends DynamicGridLayout {
         if (detector != null && detector.onTouchEvent(event)) {
             shouldIntercept = true;
             requestDisallowInterceptTouchEvent(true);
+            cancelParentsLongPress();
 
             return true;
         }
 
         return super.onInterceptTouchEvent(event);
+    }
+
+    private void cancelParentsLongPress() {
+        cancelLongPress();
+        ViewParent parent = getParent();
+        while (parent != null) {
+            if (parent instanceof View) {
+                ((View) parent).cancelLongPress();
+            }
+            parent = parent.getParent();
+        }
     }
 
     @Override

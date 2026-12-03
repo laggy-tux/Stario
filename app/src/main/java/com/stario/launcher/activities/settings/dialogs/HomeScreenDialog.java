@@ -42,11 +42,8 @@ import com.stario.launcher.activities.launcher.widgets.ClockWidget;
 import com.stario.launcher.activities.launcher.widgets.SearchWidget;
 import com.stario.launcher.activities.launcher.widgets.glance.extensions.media.Media;
 import com.stario.launcher.activities.launcher.widgets.glance.extensions.weather.Weather;
-import com.stario.launcher.activities.launcher.widgets.pins.PinnedCategory;
 import com.stario.launcher.activities.settings.dialogs.location.LocationDialog;
-import com.stario.launcher.activities.settings.dialogs.pin.PinnedCategoryDialog;
 import com.stario.launcher.activities.settings.dialogs.icons.IconsDialog;
-import com.stario.launcher.apps.CategoryManager;
 import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.themes.ThemedActivity;
@@ -55,23 +52,18 @@ import com.stario.launcher.ui.common.lock.LockDetector;
 import com.stario.launcher.ui.dialogs.ActionDialog;
 import com.stario.launcher.utils.Utils;
 
-import java.util.UUID;
-
 public class HomeScreenDialog extends ActionDialog {
     private NestedScrollView scroller;
     private ViewGroup root;
 
     // Data
-    private SharedPreferences pinsPrefs;
     private SharedPreferences clockPrefs;
     private SharedPreferences weatherPrefs;
     private SharedPreferences settingsPrefs;
     private Resources resources;
 
     // Dynamic views
-    private MaterialSwitch pinnedCategorySwitch;
     private MaterialSwitch lockAnimSwitch;
-    private TextView pinnedCategoryName;
     private MaterialSwitch mediaSwitch;
     private MaterialSwitch lockSwitch;
     private View lockAnimContainer;
@@ -89,13 +81,10 @@ public class HomeScreenDialog extends ActionDialog {
         resources = activity.getResources();
         Stario stario = activity.getApplicationContext();
 
-        pinsPrefs = stario.getSharedPreferences(Entry.PINNED_CATEGORY);
         weatherPrefs = stario.getSharedPreferences(Entry.WEATHER);
         clockPrefs = stario.getSharedPreferences(Entry.CLOCK);
         settingsPrefs = stario.getSettings();
 
-        pinnedCategoryName = root.findViewById(R.id.pinned_category_name);
-        pinnedCategorySwitch = root.findViewById(R.id.pinned_category);
         lockAnimContainer = root.findViewById(R.id.lock_animation_container);
         lockAnimSwitch = root.findViewById(R.id.lock_animation);
         mediaSwitch = root.findViewById(R.id.media);
@@ -132,63 +121,13 @@ public class HomeScreenDialog extends ActionDialog {
                         settingsPrefs.edit()
                                 .putBoolean(SearchWidget.SEARCH_WIDGET_KEY, checked)
                                 .apply());
-
-        // Pinned Category
-        View pinnedCategoryContainer = root.findViewById(R.id.pinned_category_container);
-
-        updatePinnedCategoryName();
-        pinnedCategorySwitch.setChecked(
-                pinsPrefs.getBoolean(PinnedCategory.PINNED_CATEGORY_VISIBLE, false));
-        pinnedCategorySwitch.jumpDrawablesToCurrentState();
-
-        pinnedCategorySwitch.setOnCheckedChangeListener((button, isChecked) -> {
-            if (isChecked && !isPinnedCategoryValid()) {
-                pinnedCategorySwitch.setChecked(false);
-                pinnedCategoryContainer.performClick();
-            } else {
-                pinsPrefs.edit()
-                        .putBoolean(PinnedCategory.PINNED_CATEGORY_VISIBLE, isChecked)
-                        .apply();
-            }
-        });
-
-        pinnedCategoryContainer.setOnClickListener(new View.OnClickListener() {
-            private PinnedCategoryDialog dialog;
-            private boolean showing = false;
-
-            @Override
-            public void onClick(View view) {
-                if (dialog == null) {
-                    dialog = new PinnedCategoryDialog(activity, pinsPrefs,
-                            (isChecked) -> {
-                                pinnedCategorySwitch.setChecked(isChecked);
-
-                                return isPinnedCategoryValid() && isChecked;
-                            });
-
-                    dialog.setOnDismissListener(dialog -> {
-                        updatePinnedCategoryName();
-                        showing = false;
-                    });
-                }
-
-                if (!showing) {
-                    dialog.show();
-                    showing = true;
-                }
-            }
-        });
     }
 
     private void initIconPackSection() {
-        TextView trayPackName = root.findViewById(R.id.home_icon_pack_name);
         TextView drawerPackName = root.findViewById(R.id.drawer_icon_pack_name);
 
-        updateIconPackName(trayPackName, IconPackManager.Surface.HOME);
         updateIconPackName(drawerPackName, IconPackManager.Surface.DRAWER);
 
-        root.findViewById(R.id.home_icon_pack_container).setOnClickListener(
-                iconPackClickListener(IconPackManager.Surface.HOME, trayPackName));
         root.findViewById(R.id.drawer_icon_pack_container).setOnClickListener(
                 iconPackClickListener(IconPackManager.Surface.DRAWER, drawerPackName));
     }
@@ -338,20 +277,6 @@ public class HomeScreenDialog extends ActionDialog {
         }
     }
 
-    private boolean isPinnedCategoryValid() {
-        String identifier = pinsPrefs.getString(PinnedCategory.PINNED_CATEGORY, null);
-
-        if (identifier == null) {
-            return false;
-        }
-
-        try {
-            return CategoryManager.getInstance().get(UUID.fromString(identifier)) != null;
-        } catch (IllegalArgumentException exception) {
-            return false;
-        }
-    }
-
     private void updateLockAnimationState(boolean enabled) {
         lockAnimContainer.setAlpha(enabled ? 1f : 0.6f);
 
@@ -359,20 +284,6 @@ public class HomeScreenDialog extends ActionDialog {
             lockAnimContainer.setOnClickListener((view) -> lockAnimSwitch.performClick());
         } else {
             lockAnimContainer.setOnClickListener(null);
-        }
-    }
-
-    private void updatePinnedCategoryName() {
-        if (pinsPrefs.contains(PinnedCategory.PINNED_CATEGORY)) {
-            try {
-                pinnedCategoryName.setText(CategoryManager.getInstance().getCategoryName(
-                        UUID.fromString(pinsPrefs.getString(PinnedCategory.PINNED_CATEGORY, ""))));
-                pinnedCategoryName.setVisibility(View.VISIBLE);
-            } catch (IllegalArgumentException | NullPointerException exception) {
-                pinnedCategoryName.setVisibility(View.GONE);
-            }
-        } else {
-            pinnedCategoryName.setVisibility(View.GONE);
         }
     }
 
