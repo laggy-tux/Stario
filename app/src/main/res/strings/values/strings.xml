@@ -256,4 +256,11 @@
 
     <!-- Accessibility service -->
     <string name="accessibility_service_description">The service has the soul purpose of enabling lock screen gesture on the home screen. It does not collect or share data with any third party.</string>
+
+    <!-- Category Layout -->
+    <string name="category_layout">Category layout</string>
+    <string name="load_layout">Load layout</string>
+    <string name="export_layout">Export layout</string>
+    <string name="layout_exported_successfully">Category layout exported</string>
+    <string name="layout_imported_successfully">Category layout imported</string>
 </resources>

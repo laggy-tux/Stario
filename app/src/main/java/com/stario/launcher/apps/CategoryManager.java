@@ -20,6 +20,7 @@ package com.stario.launcher.apps;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.os.UserHandle;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -31,11 +32,17 @@ import com.stario.launcher.preferences.Entry;
 import com.stario.launcher.ui.utils.UiUtils;
 import com.stario.launcher.utils.Utils;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public final class CategoryManager {
@@ -432,6 +439,211 @@ public final class CategoryManager {
         Collections.swap(categories, index1, index2);
 
         comparator.updatePermutation();
+    }
+
+    public String exportCategoryLayoutJson() {
+        try {
+            JSONObject root = new JSONObject();
+            root.put("version", 1);
+
+            JSONArray categoriesArray = new JSONArray();
+
+            List<Category> allCategories = getAll();
+            for (Category category : allCategories) {
+                JSONObject categoryObj = new JSONObject();
+                categoryObj.put("id", category.identifier.toString());
+
+                String name = getCategoryName(category.identifier);
+                if (name != null) {
+                    categoryObj.put("name", name);
+                }
+
+                JSONArray appsArray = new JSONArray();
+                List<LauncherApplication> apps = category.getAll();
+                for (LauncherApplication app : apps) {
+                    if (app == LauncherApplication.FALLBACK_APP) {
+                        continue;
+                    }
+                    JSONObject appObj = new JSONObject();
+                    appObj.put("packageName", app.getInfo().packageName);
+
+                    String key = getRemappedCategoryKey(app.getInfo(), app.getProfile());
+                    appObj.put("key", key);
+
+                    appsArray.put(appObj);
+                }
+
+                categoryObj.put("apps", appsArray);
+                categoriesArray.put(categoryObj);
+            }
+
+            root.put("categories", categoriesArray);
+            return root.toString(2);
+        } catch (JSONException e) {
+            Log.e("CategoryManager", "Error generating layout JSON", e);
+            return "";
+        }
+    }
+
+    public synchronized boolean importCategoryLayoutJson(String json) {
+        if (json == null || json.isEmpty()) {
+            return false;
+        }
+
+        try {
+            JSONObject root = new JSONObject(json);
+            if (!root.has("categories")) {
+                return false;
+            }
+
+            JSONArray categoriesArray = root.getJSONArray("categories");
+
+            Map<String, LauncherApplication> appMapByKey = new HashMap<>();
+            Map<String, LauncherApplication> appMapByPackage = new HashMap<>();
+            Set<LauncherApplication> allInstalledApps = new HashSet<>();
+
+            for (ProfileApplicationManager profileManager : ProfileManager.getInstance().getProfiles()) {
+                for (LauncherApplication app : profileManager.getAllApplications()) {
+                    allInstalledApps.add(app);
+                    String key = getRemappedCategoryKey(app.getInfo(), app.getProfile());
+                    appMapByKey.put(key, app);
+                    appMapByPackage.put(app.getInfo().packageName, app);
+                }
+            }
+
+            Set<LauncherApplication> assignedApps = new HashSet<>();
+            List<Category> newCategoryList = new ArrayList<>();
+            Map<UUID, String> newCustomNames = new HashMap<>();
+
+            SharedPreferences.Editor remappedEditor = remappedCategories.edit();
+
+            for (int i = 0; i < categoriesArray.length(); i++) {
+                JSONObject catObj = categoriesArray.getJSONObject(i);
+                String idStr = catObj.has("id") ? catObj.getString("id") : null;
+                String nameStr = catObj.has("name") ? catObj.getString("name") : null;
+
+                UUID catUuid = null;
+                if (idStr != null) {
+                    try {
+                        catUuid = UUID.fromString(idStr);
+                    } catch (IllegalArgumentException ignored) {
+                    }
+                }
+
+                if (catUuid == null && nameStr != null) {
+                    catUuid = getIdentifier(nameStr, true);
+                }
+                if (catUuid == null) {
+                    catUuid = UUID.randomUUID();
+                }
+
+                if (nameStr != null) {
+                    newCustomNames.put(catUuid, nameStr);
+                }
+
+                Category category = get(catUuid);
+                if (category == null) {
+                    category = new Category(catUuid);
+                }
+                category.applications.clear();
+
+                if (catObj.has("apps")) {
+                    JSONArray appsArray = catObj.getJSONArray("apps");
+                    for (int j = 0; j < appsArray.length(); j++) {
+                        JSONObject appObj = appsArray.getJSONObject(j);
+                        String pkg = appObj.has("packageName") ? appObj.getString("packageName") : null;
+                        String key = appObj.has("key") ? appObj.getString("key") : null;
+
+                        LauncherApplication app = null;
+                        if (key != null) {
+                            app = appMapByKey.get(key);
+                        }
+                        if (app == null && pkg != null) {
+                            app = appMapByPackage.get(pkg);
+                        }
+
+                        if (app != null && !assignedApps.contains(app)) {
+                            assignedApps.add(app);
+                            String appKey = getRemappedCategoryKey(app.getInfo(), app.getProfile());
+                            remappedEditor.putString(appKey, catUuid.toString());
+                            app.category = catUuid;
+                            category.applications.add(app);
+                        }
+                    }
+                }
+
+                if (category.getSize() > 0 || catObj.has("apps")) {
+                    category.updatePermutation();
+                    newCategoryList.add(category);
+                }
+            }
+
+            // Unassigned installed apps -> push to Unsorted Category
+            UUID unsortedUuid = Utils.intToUUID(NO_CATEGORY);
+            Category unsortedCategory = null;
+
+            for (Category existing : newCategoryList) {
+                if (existing.identifier.equals(unsortedUuid)) {
+                    unsortedCategory = existing;
+                    break;
+                }
+            }
+
+            for (LauncherApplication app : allInstalledApps) {
+                if (!assignedApps.contains(app)) {
+                    app.category = unsortedUuid;
+                    String appKey = getRemappedCategoryKey(app.getInfo(), app.getProfile());
+                    remappedEditor.putString(appKey, unsortedUuid.toString());
+
+                    if (unsortedCategory == null) {
+                        unsortedCategory = get(unsortedUuid);
+                        if (unsortedCategory == null) {
+                            unsortedCategory = new Category(unsortedUuid);
+                        }
+                        unsortedCategory.applications.clear();
+                        newCategoryList.add(unsortedCategory);
+                    }
+
+                    if (!unsortedCategory.applications.contains(app)) {
+                        unsortedCategory.applications.add(app);
+                    }
+                }
+            }
+
+            if (unsortedCategory != null) {
+                unsortedCategory.updatePermutation();
+            }
+
+            remappedEditor.apply();
+
+            if (!newCustomNames.isEmpty()) {
+                SharedPreferences.Editor nameEditor = customCategoryNames.edit();
+                for (Map.Entry<UUID, String> entry : newCustomNames.entrySet()) {
+                    nameEditor.putString(entry.getKey().toString(), entry.getValue());
+                }
+                nameEditor.apply();
+            }
+
+            synchronized (categories) {
+                categories.clear();
+                categories.addAll(newCategoryList);
+            }
+
+            comparator.updatePermutation();
+
+            UiUtils.post(() -> {
+                for (CategoryListener listener : categoryListeners) {
+                    if (listener != null) {
+                        listener.onRemoved(null);
+                    }
+                }
+            });
+
+            return true;
+        } catch (Exception e) {
+            Log.e("CategoryManager", "Error importing layout JSON", e);
+            return false;
+        }
     }
 
     public void addOnCategoryUpdateListener(CategoryListener updateListener) {

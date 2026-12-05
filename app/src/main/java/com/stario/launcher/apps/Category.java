@@ -132,6 +132,10 @@ public class Category {
         }
     }
 
+    public void updatePermutation() {
+        comparator.updatePermutation();
+    }
+
     public int indexOf(LauncherApplication application) {
         return applications.indexOf(application);
     }

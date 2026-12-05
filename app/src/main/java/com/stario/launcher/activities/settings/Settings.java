@@ -37,8 +37,10 @@ import android.os.PowerManager;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
+import android.util.Log;
 import android.widget.CompoundButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -55,12 +57,14 @@ import com.stario.launcher.R;
 import com.stario.launcher.Stario;
 import com.stario.launcher.activities.pages.PageManager;
 import com.stario.launcher.activities.settings.dialogs.HomeScreenDialog;
+import com.stario.launcher.activities.settings.dialogs.category.CategoryLayoutDialog;
 import com.stario.launcher.activities.settings.dialogs.hide.HideApplicationsDialog;
 import com.stario.launcher.activities.settings.dialogs.icons.IconsDialog;
 import com.stario.launcher.activities.settings.dialogs.license.LicensesDialog;
 import com.stario.launcher.activities.settings.dialogs.search.engine.SearchEngineDialog;
 import com.stario.launcher.activities.settings.dialogs.search.results.SearchResultsDialog;
 import com.stario.launcher.activities.settings.dialogs.theme.ThemeDialog;
+import com.stario.launcher.apps.CategoryManager;
 import com.stario.launcher.apps.IconPackManager;
 import com.stario.launcher.apps.LauncherApplication;
 import com.stario.launcher.apps.ProfileApplicationManager;
@@ -75,6 +79,11 @@ import com.stario.launcher.ui.Measurements;
 import com.stario.launcher.ui.dialogs.DialogBackgroundDimmingController;
 import com.stario.launcher.ui.utils.LayoutSizeObserver;
 import com.stario.launcher.ui.utils.UiUtils;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 
 public class Settings extends ThemedActivity {
 
@@ -104,6 +113,8 @@ public class Settings extends ThemedActivity {
 
     // Misc
     private ActivityResultLauncher<Intent> homeRoleLauncher;
+    private ActivityResultLauncher<String> exportLauncher;
+    private ActivityResultLauncher<String[]> importLauncher;
     private BroadcastReceiver batterySaverReceiver;
 
     public Settings() {
@@ -173,6 +184,22 @@ public class Settings extends ThemedActivity {
                 result -> {
                     if (result.getResultCode() == Activity.RESULT_OK) {
                         finishAfterTransition();
+                    }
+                });
+
+        exportLauncher = registerForActivityResult(
+                new ActivityResultContracts.CreateDocument("application/json"),
+                uri -> {
+                    if (uri != null) {
+                        exportCategoryLayoutToUri(uri);
+                    }
+                });
+
+        importLauncher = registerForActivityResult(
+                new ActivityResultContracts.OpenDocument(),
+                uri -> {
+                    if (uri != null) {
+                        importCategoryLayoutFromUri(uri);
                     }
                 });
     }
@@ -355,6 +382,72 @@ public class Settings extends ThemedActivity {
                 }
             }
         });
+
+        // Category Layout
+        findViewById(R.id.category_layout).setOnClickListener(new View.OnClickListener() {
+            private CategoryLayoutDialog dialog;
+            private boolean showing = false;
+
+            @Override
+            public void onClick(View view) {
+                if (dialog == null) {
+                    dialog = new CategoryLayoutDialog(Settings.this, new CategoryLayoutDialog.OnClickListener() {
+                        @Override
+                        public void onLoadLayout() {
+                            importLauncher.launch(new String[]{"application/json", "*/*"});
+                        }
+
+                        @Override
+                        public void onExportLayout() {
+                            exportLauncher.launch("stario_category_layout.json");
+                        }
+                    });
+
+                    dialog.setOnDismissListener(dialog -> showing = false);
+                }
+
+                if (!showing) {
+                    dialog.show();
+                    showing = true;
+                }
+            }
+        });
+    }
+
+    private void exportCategoryLayoutToUri(Uri uri) {
+        try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+            if (os != null) {
+                String json = CategoryManager.getInstance().exportCategoryLayoutJson();
+                os.write(json.getBytes(StandardCharsets.UTF_8));
+                Toast.makeText(this, R.string.layout_exported_successfully, Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Settings", "Failed to export category layout", e);
+            Toast.makeText(this, R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void importCategoryLayoutFromUri(Uri uri) {
+        try (InputStream is = getContentResolver().openInputStream(uri)) {
+            if (is != null) {
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                byte[] buffer = new byte[1024];
+                int len;
+                while ((len = is.read(buffer)) != -1) {
+                    baos.write(buffer, 0, len);
+                }
+                String json = baos.toString(StandardCharsets.UTF_8.name());
+                boolean success = CategoryManager.getInstance().importCategoryLayoutJson(json);
+                if (success) {
+                    Toast.makeText(this, R.string.layout_imported_successfully, Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
+                }
+            }
+        } catch (Exception e) {
+            Log.e("Settings", "Failed to import category layout", e);
+            Toast.makeText(this, R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void initSearchSection() {

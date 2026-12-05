@@ -340,6 +340,10 @@ public final class ProfileApplicationManager {
         }
     }
 
+    public List<LauncherApplication> getAllApplications() {
+        return Collections.unmodifiableList(applicationList);
+    }
+
     /**
      * Method to get the {@link LauncherApplication} object by package name
      *
